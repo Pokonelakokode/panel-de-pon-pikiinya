@@ -3,18 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Panel de Pon - SNES Classic</title>
+    <title>Panel de Pon &amp; Pikiinya! — SNES Studio Arcade</title>
     <script is:inline src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --snes-purple: #5c3c92;
-            --snes-lavender: #b8a9c9;
-            --fairy-pink: #ff6b9d;
-            --fairy-gold: #ffd166;
-            --panel-bg: #140a26;
+            --bg-canvas: #0b0d10;
+            --bg-surface: #111317;
+            --surface-1: #12151b;
+            --surface-2: #181c24;
+            --surface-3: #222733;
+            --border-hairline: #262b36;
+            --border-strong: #374051;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent: #f59e0b;
+            --accent-bright: #ffc174;
+            --accent-fg: #1c1200;
+            --secondary: #38bdf8;
+            --danger: #f43f5e;
+            --well-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.78);
+        }
+
+        body.game-pikiinya {
+            --accent: #38bdf8;
+            --accent-bright: #7bd0ff;
+            --accent-fg: #031d2b;
+            --secondary: #f59e0b;
         }
 
         * {
@@ -24,144 +42,266 @@
             -webkit-touch-callout: none;
         }
 
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
         body {
-            font-family: 'Fredoka', sans-serif;
-            background: radial-gradient(circle at 50% 20%, #3b1d5e 0%, #190d2c 55%, #0c0617 100%);
-            color: #fff;
-            min-height: 100vh;
+            font-family: 'Space Grotesk', 'Geist', system-ui, sans-serif;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+                linear-gradient(180deg, #111317 0%, #0b0d10 100%);
+            color: var(--text-primary);
+            min-block-size: 100dvh;
             overflow-x: hidden;
             margin: 0;
-            transition: background 0.35s ease;
+            padding: clamp(0.45rem, 1vw, 0.85rem);
+            transition: background 0.25s ease;
         }
 
         body.game-pikiinya {
-            background: radial-gradient(circle at 50% 15%, #0c4a6e 0%, #092642 55%, #04111f 100%);
+            background:
+                radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+                linear-gradient(180deg, #0d141d 0%, #090c11 100%);
         }
 
-        .piki-card {
-            background: rgba(9, 25, 48, 0.9);
-            border: 2px solid #38bdf8;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.45);
+        .arcade-shell {
+            width: 100%;
+            max-width: 1440px;
+            margin-inline: auto;
         }
 
-        .game-switch-tab {
-            transition: all 0.15s ease;
-            cursor: pointer;
+        .arcade-cockpit {
+            width: 100%;
+            max-width: 1440px;
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.85rem;
+            align-items: start;
         }
-        .tab-active-pdp {
-            background: linear-gradient(135deg, #db2777, #7c3aed);
-            border: 2px solid #fde047;
-            color: #fff;
-            box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+
+        @media (min-width: 768px) and (max-width: 1179px) {
+            .arcade-cockpit {
+                grid-template-columns: 272px minmax(0, 1fr);
+            }
+            .arcade-rail-right {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
         }
-        .tab-active-piki {
-            background: linear-gradient(135deg, #0284c7, #0d9488);
-            border: 2px solid #7dd3fc;
-            color: #fff;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+
+        @media (min-width: 1180px) {
+            .arcade-cockpit {
+                grid-template-columns: 276px minmax(0, 1fr) 268px;
+                gap: 1rem;
+            }
         }
-        .tab-inactive {
-            background: rgba(15, 23, 42, 0.65);
-            border: 2px solid rgba(148, 163, 184, 0.35);
-            color: #cbd5e1;
+
+        .mono-ui {
+            font-family: 'JetBrains Mono', monospace;
         }
-        .tab-inactive:hover {
-            background: rgba(30, 41, 59, 0.85);
-            color: #fff;
+
+        .telemetry-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
         .pixel-font {
-            font-family: 'Press Start 2P', monospace;
-            letter-spacing: 0.5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            letter-spacing: 0.04em;
         }
 
-        /* SNES Frame & Bezel */
+        .recessed-well {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            box-shadow: var(--well-shadow);
+        }
+
+        .snes-card,
+        .piki-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-hairline);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+        }
+
         .snes-frame {
-            background: linear-gradient(145deg, #2e1f47, #1a112b);
-            border: 4px solid #ffd166;
-            box-shadow: 
-                0 0 0 4px #4a2c7a,
-                0 15px 35px rgba(0, 0, 0, 0.75),
-                inset 0 0 20px rgba(255, 107, 157, 0.2);
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.04),
+                0 14px 32px rgba(0, 0, 0, 0.55);
         }
 
-        .snes-card {
-            background: rgba(20, 12, 38, 0.9);
-            border: 2px solid #9d75cb;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.15), 0 6px 16px rgba(0,0,0,0.4);
-        }
-
-        /* Arcade Buttons */
         .snes-btn {
-            transition: all 0.1s ease;
-            border-bottom: 4px solid rgba(0,0,0,0.45);
-            text-shadow: 0 2px 0 rgba(0,0,0,0.4);
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
             cursor: pointer;
         }
         .snes-btn:active {
-            transform: translateY(3px);
-            border-bottom-width: 1px;
+            transform: translateY(1px);
+        }
+
+        .snes-btn:focus-visible,
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .game-switch-tab {
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            cursor: pointer;
+        }
+        .tab-active-pdp {
+            background: #f59e0b;
+            border: 1px solid #ffc174;
+            color: #1c1200;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .tab-active-piki {
+            background: #38bdf8;
+            border: 1px solid #7bd0ff;
+            color: #031d2b;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .tab-inactive {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+        }
+        .tab-inactive:hover {
+            background: var(--surface-2);
+            color: var(--text-primary);
+        }
+
+        .mode-pill {
+            padding: 0.34rem 0.62rem;
+            border-radius: 0.375rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+        }
+        .mode-pill:hover {
+            background: var(--surface-2);
+            color: var(--text-primary);
+        }
+        .mode-pill-active {
+            padding: 0.34rem 0.62rem;
+            border-radius: 0.375rem 0.375rem 0.125rem 0.125rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: var(--surface-2);
+            color: var(--accent-bright);
+            border: 1px solid var(--border-strong);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .util-btn {
+            height: 2.1rem;
+            padding-inline: 0.55rem;
+            border-radius: 0.375rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+        .util-btn:hover {
+            background: var(--surface-3);
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .feed-scroll {
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            overscroll-behavior: contain;
+        }
+        .feed-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .feed-scroll::-webkit-scrollbar-track {
+            background: #0b0d10;
+        }
+        .feed-scroll::-webkit-scrollbar-thumb {
+            background: #2f3644;
+            border-radius: 2px;
         }
 
         /* CRT Scanline Overlay */
         .crt-overlay {
-            background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.24) 50%
-            ), linear-gradient(
-                90deg,
-                rgba(255, 0, 0, 0.025),
-                rgba(0, 255, 0, 0.01),
-                rgba(0, 0, 255, 0.025)
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 2px,
+                rgba(0, 0, 0, 0.24) 3px,
+                rgba(0, 0, 0, 0.24) 4px
             );
-            background-size: 100% 4px, 6px 100%;
             pointer-events: none;
         }
 
         /* Danger Pulse */
         @keyframes dangerPulse {
-            0%, 100% { box-shadow: 0 0 0 4px #4a2c7a, 0 0 15px rgba(255, 42, 85, 0.4); border-color: #ffd166; }
-            50% { box-shadow: 0 0 0 4px #ff2a55, 0 0 35px rgba(255, 42, 85, 0.95); border-color: #ff2a55; }
+            0%, 100% { border-color: #f43f5e; box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.45), 0 12px 28px rgba(0, 0, 0, 0.55); }
+            50% { border-color: #fb7185; box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.85), 0 0 24px rgba(244, 63, 94, 0.35); }
         }
         .danger-border {
-            animation: dangerPulse 0.6s infinite;
+            animation: dangerPulse 0.65s infinite;
         }
 
         @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(2deg); }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
         }
         .float-anim {
-            animation: floatSlow 3s ease-in-out infinite;
+            animation: floatSlow 3.5s ease-in-out infinite;
         }
 
         #game-canvas {
             display: block;
-            width: 288px;
-            height: 576px;
-            max-width: 82vw;
-            max-height: 68vh;
+            width: min(300px, 78vw);
+            height: auto;
             aspect-ratio: 1 / 2;
-            background-color: #120924;
+            max-height: min(72dvh, 576px);
+            background-color: #0b0d10;
             touch-action: none;
             cursor: pointer;
         }
 
         #cpu-canvas {
             display: block;
-            width: 240px;
-            height: 480px;
-            max-width: 75vw;
-            max-height: 58vh;
+            width: min(264px, 72vw);
+            height: auto;
             aspect-ratio: 1 / 2;
-            background-color: #120924;
+            max-height: min(68dvh, 528px);
+            background-color: #0b0d10;
             touch-action: none;
             cursor: pointer;
         }
 
         dialog::backdrop {
-            background: rgba(8, 4, 18, 0.82);
-            backdrop-filter: blur(4px);
+            background: rgba(6, 8, 12, 0.84);
+            backdrop-filter: blur(6px);
         }
         dialog[open] {
             display: flex;
@@ -169,11 +309,11 @@
 
         /* Accessible cross-browser Setup range slider */
         .piki-range-slider {
-            --slider-track-size: 0.6rem;
-            --slider-thumb-size: 1.35rem;
+            --slider-track-size: 0.55rem;
+            --slider-thumb-size: 1.3rem;
             --slider-fill-color: #38bdf8;
-            --slider-track-color: #0f172a;
-            --slider-thumb-color: #fde047;
+            --slider-track-color: #0b0d10;
+            --slider-thumb-color: #f59e0b;
             --slider-progress: progress(var(--control-value), var(--attr-min), var(--attr-max));
             appearance: none;
             background: transparent;
@@ -186,14 +326,14 @@
             }
         }
         .piki-range-slider:focus-visible {
-            outline: 2px solid #fde047;
+            outline: 2px solid #38bdf8;
             outline-offset: 4px;
             border-radius: 999px;
         }
         .piki-range-slider::-webkit-slider-runnable-track {
             height: var(--slider-track-size);
             border-radius: 999px;
-            border: 1px solid rgba(125, 211, 252, 0.45);
+            border: 1px solid #262b36;
             background: linear-gradient(
                 to right,
                 var(--slider-fill-color) 0 calc(var(--slider-progress) * 100%),
@@ -203,7 +343,7 @@
         .piki-range-slider::-moz-range-track {
             height: var(--slider-track-size);
             border-radius: 999px;
-            border: 1px solid rgba(125, 211, 252, 0.45);
+            border: 1px solid #262b36;
             background: var(--slider-track-color);
         }
         .piki-range-slider::-moz-range-progress {
@@ -217,8 +357,8 @@
             height: var(--slider-thumb-size);
             border-radius: 50%;
             background: var(--slider-thumb-color);
-            border: 2px solid #082f49;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            border: 2px solid #0b0d10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
             margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
         }
         .piki-range-slider::-moz-range-thumb {
@@ -226,16 +366,20 @@
             height: var(--slider-thumb-size);
             border-radius: 50%;
             background: var(--slider-thumb-color);
-            border: 2px solid #082f49;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            border: 2px solid #0b0d10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between min-h-screen p-2 sm:p-4">
+<body class="flex flex-col items-center gap-2.5">
 
-    <!-- Unified Dual-Game Switcher Tab Bar -->
-    <nav aria-label="SNES Classic Game Switcher" class="w-full max-w-5xl mb-2">
-        <div role="tablist" aria-label="Select SNES Game" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl snes-card">
+    <!-- Unified Studio Switcher Bar -->
+    <nav aria-label="SNES Classic Game Switcher" class="arcade-shell flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#12151b] border border-[#262b36]">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0" aria-hidden="true"></span>
+            <span class="mono-ui text-[11px] font-bold tracking-wider text-slate-200 uppercase">SNES PUZZLE COCKPIT</span>
+        </div>
+        <div role="tablist" aria-label="Select SNES Game" class="inline-grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#0b0d10] border border-[#262b36]">
             <button
                 type="button"
                 role="tab"
@@ -243,11 +387,11 @@
                 aria-selected="true"
                 aria-controls="panel-game-pdp"
                 tabindex="0"
-                class="game-switch-tab tab-active-pdp rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold"
+                class="game-switch-tab tab-active-pdp rounded-md px-3 py-1 flex items-center justify-center gap-1.5 text-xs font-bold"
             >
-                <span class="text-lg">🧚‍♀️</span>
-                <span class="pixel-font text-[10px] sm:text-xs">PANEL DE PON</span>
-                <span class="hidden md:inline text-[11px] opacity-85 font-normal">• SNES 1995</span>
+                <span>🧚‍♀️</span>
+                <span class="mono-ui text-[11px]">PANEL DE PON</span>
+                <span class="hidden sm:inline mono-ui text-[10px] opacity-75">1995</span>
             </button>
             <button
                 type="button"
@@ -256,181 +400,163 @@
                 aria-selected="false"
                 aria-controls="panel-game-pikiinya"
                 tabindex="-1"
-                class="game-switch-tab tab-inactive rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold"
+                class="game-switch-tab tab-inactive rounded-md px-3 py-1 flex items-center justify-center gap-1.5 text-xs font-bold"
             >
-                <span class="text-lg">🐧</span>
-                <span class="pixel-font text-[10px] sm:text-xs">PIKIINYA! / ピキーニャ！</span>
-                <span class="hidden md:inline text-[11px] opacity-85 font-normal">• SNES 1997</span>
+                <span>🐧</span>
+                <span class="mono-ui text-[11px]">PIKIINYA!</span>
+                <span class="hidden sm:inline mono-ui text-[10px] opacity-75">1997</span>
             </button>
+        </div>
+        <div class="hidden lg:flex items-center gap-2 mono-ui text-[10px] text-slate-400">
+            <span class="px-1.5 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-slate-300">PVM-20M4U</span>
+            <span>60HZ SYNC</span>
         </div>
     </nav>
 
     <!-- Game 1 Tab Panel: Panel de Pon -->
-    <div id="panel-game-pdp" role="tabpanel" aria-labelledby="tab-game-pdp" class="w-full flex-1 flex flex-col items-center justify-between">
+    <div id="panel-game-pdp" role="tabpanel" aria-labelledby="tab-game-pdp" class="w-full flex-1 flex flex-col items-center gap-2.5">
 
-    <!-- Top Navigation & Status Bar -->
-    <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl snes-card mb-2">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-600 flex items-center justify-center border-2 border-yellow-300 shadow-lg float-anim">
-                <span class="text-xl">🪄</span>
+    <!-- Unified Top Console Bar -->
+    <header class="arcade-shell flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#12151b] border border-[#262b36]">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0b0d10] flex items-center justify-center border border-[#374051] shrink-0">
+                <span class="text-base">🪄</span>
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="pixel-font text-sm sm:text-base text-yellow-300 drop-shadow">
-                        PANEL DE PON
-                    </h1>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-600 border border-pink-300 text-white font-bold">
-                        SNES 1995
-                    </span>
+                    <h1 class="text-sm font-bold tracking-tight text-slate-100">PANEL DE PON</h1>
+                    <span class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-amber-400 font-semibold">1995</span>
                 </div>
-                <p class="text-xs text-purple-200 hidden sm:block">Nintendo / Intelligent Systems Classic Fairy Action Puzzle</p>
+                <p class="text-[11px] text-slate-400 hidden xl:block">Nintendo / Intelligent Systems Fairy Action Puzzle</p>
             </div>
         </div>
 
-        <!-- Mode Selector Pills -->
-        <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="switchMode('endless')" id="mode-endless" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white border border-pink-300">
-                ♾️ Endless
-            </button>
-            <button type="button" onclick="switchMode('vs')" id="mode-vs" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500">
-                ⚔️ VS CPU
-            </button>
-            <button type="button" onclick="switchMode('vs2p')" id="mode-vs2p" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500">
-                👥 2P Battle
-            </button>
-            <button type="button" onclick="openOnlineModal('pdp')" id="mode-online" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500">
-                🌐 Online
-            </button>
-            <button type="button" onclick="switchMode('timeattack')" id="mode-timeattack" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500">
-                ⏱️ 2-Min Time
-            </button>
-            <button type="button" onclick="switchMode('puzzle')" id="mode-puzzle" class="mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500">
-                🧩 Puzzle
-            </button>
-            <button type="button" onclick="openRomModal()" class="snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-300" title="Load Original Panel de Pon (J).zip or .fig SNES ROM">
-                💾 ROM
-            </button>
+        <!-- Mode Navigation Strip -->
+        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Panel de Pon Game Modes">
+            <button type="button" onclick="switchMode('endless')" id="mode-endless" class="mode-tab snes-btn mode-pill-active">Endless</button>
+            <button type="button" onclick="switchMode('vs')" id="mode-vs" class="mode-tab snes-btn mode-pill">VS CPU</button>
+            <button type="button" onclick="switchMode('vs2p')" id="mode-vs2p" class="mode-tab snes-btn mode-pill">2P Battle</button>
+            <button type="button" onclick="openOnlineModal('pdp')" id="mode-online" class="mode-tab snes-btn mode-pill">🌐 Online</button>
+            <button type="button" onclick="switchMode('timeattack')" id="mode-timeattack" class="mode-tab snes-btn mode-pill">2-Min</button>
+            <button type="button" onclick="switchMode('puzzle')" id="mode-puzzle" class="mode-tab snes-btn mode-pill">Puzzle</button>
         </div>
 
-        <!-- Audio, Visual & Settings Controls -->
-        <div class="flex items-center gap-1.5">
-            <span id="gamepad-pill" onclick="openSettingsModal()" title="Connected Gamepads (Click to configure)" class="hidden cursor-pointer px-2 h-9 rounded-xl bg-emerald-900/90 text-emerald-300 border border-emerald-400 items-center justify-center gap-1 text-xs font-bold">
+        <!-- Utility Icon Dock -->
+        <div class="flex flex-wrap items-center gap-1">
+            <span id="gamepad-pill" onclick="openSettingsModal()" title="Connected Gamepads (Click to configure)" class="hidden cursor-pointer px-2 h-[2.1rem] rounded-md bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 items-center justify-center gap-1 mono-ui text-[10px] font-bold">
                 🎮 <span id="gamepad-count">1</span>
             </span>
-            <button type="button" onclick="openSettingsModal()" id="btn-settings" title="Controls & Gamepad Settings" class="snes-btn px-2.5 h-9 rounded-xl bg-fuchsia-700 hover:bg-fuchsia-600 text-white border border-fuchsia-300 flex items-center justify-center gap-1 text-xs font-bold">
-                <span>⚙️</span>
-                <span class="hidden sm:inline">SETTINGS</span>
+            <button type="button" onclick="openOstModal()" id="btn-ost" title="Original SNES OST Jukebox" class="snes-btn util-btn text-amber-300">
+                <span>🎧</span><span class="hidden sm:inline">OST</span>
             </button>
-            <button type="button" onclick="toggleMusic()" id="btn-music" title="Toggle Music (BGM)" class="snes-btn px-2.5 h-9 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-yellow-300 border border-indigo-400 flex items-center justify-center gap-1 text-xs font-bold">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            <button type="button" onclick="toggleMusic()" id="btn-music" title="Toggle Music (BGM)" class="snes-btn util-btn text-slate-200">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                 <span class="hidden sm:inline">BGM</span>
             </button>
-            <button type="button" onclick="openOstModal()" id="btn-ost" title="Original SNES OST Jukebox &amp; Track Ripper" class="snes-btn px-2.5 h-9 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-300 flex items-center justify-center gap-1 text-xs font-bold">
-                <span>🎧</span>
-                <span class="hidden sm:inline">OST</span>
-            </button>
-            <button type="button" onclick="toggleSound()" id="btn-sfx" title="Toggle Sound Effects (SFX)" class="snes-btn px-2.5 h-9 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-cyan-300 border border-indigo-400 flex items-center justify-center gap-1 text-xs font-bold">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <button type="button" onclick="toggleSound()" id="btn-sfx" title="Toggle Sound Effects (SFX)" class="snes-btn util-btn text-slate-200">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                 <span class="hidden sm:inline">SFX</span>
             </button>
-            <button type="button" onclick="toggleCRT()" id="btn-crt" title="Toggle CRT Scanlines" class="snes-btn px-2.5 h-9 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-pink-300 border border-indigo-400 flex items-center justify-center gap-1 text-xs font-bold">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+            <button type="button" onclick="toggleCRT()" id="btn-crt" title="Toggle CRT Scanlines" class="snes-btn util-btn text-slate-200">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
                 <span class="hidden sm:inline">CRT</span>
             </button>
-            <button type="button" onclick="toggleHelpModal(true)" title="How to Play" class="snes-btn px-2.5 h-9 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-300 flex items-center justify-center gap-1 text-xs font-bold">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
-                <span>HELP</span>
+            <button type="button" onclick="openSettingsModal()" id="btn-settings" title="Controls &amp; Gamepad Settings" class="snes-btn util-btn">
+                <span>⚙️</span><span class="hidden sm:inline">KEYS</span>
+            </button>
+            <button type="button" onclick="openRomModal()" class="snes-btn util-btn" title="Load Original Panel de Pon (J).zip or .fig SNES ROM">
+                <span>💾</span><span class="hidden sm:inline">ROM</span>
+            </button>
+            <button type="button" onclick="toggleHelpModal(true)" title="How to Play" class="snes-btn util-btn">
+                <span>?</span><span class="hidden sm:inline">HELP</span>
             </button>
         </div>
     </header>
 
-    <!-- Main Game Container -->
-    <main class="w-full max-w-5xl flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-4 my-auto">
+    <!-- Three-Zone Arcade Cockpit -->
+    <main class="arcade-cockpit flex-1 my-auto">
 
-        <!-- Left Sidebar: Player Stats & Fairy Opponent Card -->
-        <aside class="w-full lg:w-72 flex flex-col sm:flex-row lg:flex-col gap-2.5 order-2 lg:order-1">
-            <!-- Character / VS Box -->
-            <div class="flex-1 snes-card rounded-2xl p-3 flex flex-col justify-between relative overflow-hidden">
+        <!-- Left Telemetry Rail -->
+        <aside class="w-full flex flex-col gap-3 order-2 lg:order-1">
+            <!-- Character / Rival Identity Card -->
+            <div class="snes-card rounded-xl p-3.5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="stage-badge" class="mono-ui text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#0b0d10] text-amber-400 border border-[#262b36] font-bold truncate">
+                        ENDLESS
+                    </span>
+                    <span id="danger-indicator" class="hidden mono-ui text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/50 animate-pulse font-bold">
+                        DANGER!
+                    </span>
+                </div>
+
                 <div class="flex items-center gap-3">
-                    <div id="char-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-b from-pink-400 to-purple-700 border-2 border-yellow-300 flex items-center justify-center text-3xl shadow-inner shrink-0">
+                    <div id="char-avatar" class="w-12 h-12 rounded-lg recessed-well flex items-center justify-center text-2xl shrink-0">
                         🧚‍♀️
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-1">
-                            <span id="stage-badge" class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 font-bold truncate">
-                                ENDLESS
-                            </span>
-                            <span id="danger-indicator" class="hidden text-[10px] pixel-font text-red-400 animate-pulse">
-                                DANGER!
-                            </span>
-                        </div>
-                        <h2 id="char-name" class="font-bold text-base sm:text-lg text-pink-200 truncate mt-0.5">
+                        <h2 id="char-name" class="font-bold text-sm sm:text-base text-slate-100 truncate">
                             Lip (Fairy of Flowers)
                         </h2>
-                        <p id="char-quote" class="text-xs text-purple-300 italic truncate">
+                        <p id="char-quote" class="text-xs text-slate-400 italic truncate mt-0.5">
                             "Let's chain the magic panels together!"
                         </p>
                     </div>
                 </div>
 
-                <!-- VS Boss Health & Progressive Ladder HUD (Also adapts for 2P Human VS!) -->
-                <div id="boss-hud" class="hidden mt-3 pt-2 border-t border-purple-700/60 space-y-2">
-                    <!-- CPU Submode / Progressive Ladder Selector -->
-                    <div id="vs-cpu-ladder-box" class="bg-purple-950/90 rounded-xl p-2 border border-purple-600/60 space-y-1.5">
+                <!-- VS Boss Health & Progressive Ladder HUD -->
+                <div id="boss-hud" class="hidden pt-2.5 border-t border-[#262b36] space-y-2.5">
+                    <div id="vs-cpu-ladder-box" class="bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-2">
                         <div class="flex items-center justify-between text-[11px]">
-                            <span class="text-purple-200 font-bold">🏆 Ladder Streak:</span>
-                            <span id="vs-streak-badge" class="pixel-font text-[10px] text-amber-300">0 WINS (BEST: 0)</span>
+                            <span class="mono-ui text-[10px] text-slate-400 uppercase">Ladder Streak</span>
+                            <span id="vs-streak-badge" class="telemetry-num text-[11px] text-amber-300 font-bold">0 WINS (BEST: 0)</span>
                         </div>
                         <div class="flex items-center justify-between gap-1.5">
-                            <span class="text-[11px] text-purple-300">CPU Tier:</span>
+                            <span class="mono-ui text-[10px] text-slate-400 uppercase">CPU Tier</span>
                             <div class="flex items-center gap-1">
-                                <button type="button" onclick="changeVsStage(-1)" class="snes-btn px-2 py-0.5 rounded bg-purple-800 hover:bg-purple-700 text-[10px] font-bold text-white border border-purple-400" title="Previous Opponent / Easier Tier">◀</button>
-                                <span id="cpu-tier-label" class="text-[10px] font-bold px-2 py-0.5 rounded bg-pink-700/80 text-yellow-200 border border-pink-400/50 min-w-[92px] text-center">STAGE 1 • LV.1</span>
-                                <button type="button" onclick="changeVsStage(1)" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-[10px] font-bold text-white border border-emerald-400" title="Skip to Stronger CPU Tier">▶</button>
+                                <button type="button" onclick="changeVsStage(-1)" class="snes-btn w-6 h-6 rounded bg-[#181c24] hover:bg-[#222733] text-xs font-bold text-slate-200 border border-[#262b36]" title="Previous Opponent / Easier Tier">◀</button>
+                                <span id="cpu-tier-label" class="mono-ui text-[10px] font-bold px-2 py-0.5 rounded bg-[#181c24] text-amber-300 border border-[#374051] min-w-[90px] text-center">STAGE 1 • LV.1</span>
+                                <button type="button" onclick="changeVsStage(1)" class="snes-btn w-6 h-6 rounded bg-[#181c24] hover:bg-[#222733] text-xs font-bold text-slate-200 border border-[#262b36]" title="Skip to Stronger CPU Tier">▶</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 2P Local Versus Scoreboard -->
-                    <div id="vs-2p-score-box" class="hidden bg-purple-950/90 rounded-xl p-2 border border-cyan-500/60 space-y-1.5">
+                    <div id="vs-2p-score-box" class="hidden bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-1.5">
                         <div class="flex items-center justify-between text-[11px]">
-                            <span class="text-cyan-200 font-bold">👥 Match Score:</span>
-                            <span id="vs-2p-tally" class="pixel-font text-[10px] text-yellow-300">1P 0 - 0 2P</span>
+                            <span class="mono-ui text-[10px] text-cyan-300 uppercase">Match Score</span>
+                            <span id="vs-2p-tally" class="telemetry-num text-[11px] text-amber-300 font-bold">1P 0 - 0 2P</span>
                         </div>
-                        <div class="flex items-center justify-between gap-1.5 text-[10px] text-purple-200">
-                            <span id="vs-2p-hint">2P Keys / Gamepad ready!</span>
-                            <button type="button" onclick="openSettingsModal()" class="snes-btn px-2 py-0.5 rounded bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold border border-fuchsia-300">⚙️ Keys</button>
+                        <div class="flex items-center justify-between gap-1.5 text-[11px] text-slate-400">
+                            <span id="vs-2p-hint">2P Keys / Gamepad ready</span>
+                            <button type="button" onclick="openSettingsModal()" class="snes-btn px-2 py-0.5 rounded bg-[#181c24] hover:bg-[#222733] text-slate-200 text-[10px] mono-ui font-bold border border-[#262b36]">KEYS</button>
                         </div>
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <span id="p2-load-label" class="text-pink-300 font-bold flex items-center gap-1">
-                                ✨ 2P Board Load
-                            </span>
-                            <span id="boss-hp-text" class="pixel-font text-[10px] text-yellow-300">0%</span>
+                        <div class="flex justify-between items-center mb-1">
+                            <span id="p2-load-label" class="mono-ui text-[10px] text-slate-400 uppercase font-semibold">Opponent Load</span>
+                            <span id="boss-hp-text" class="telemetry-num text-[11px] text-amber-300 font-bold">0% FULL</span>
                         </div>
-                        <div class="w-full h-3.5 bg-purple-950 rounded-full overflow-hidden border border-purple-400 p-0.5">
-                            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-rose-500 rounded-full transition-all duration-300" style="width: 30%"></div>
+                        <div class="w-full h-2 bg-[#0b0d10] rounded-full overflow-hidden border border-[#262b36]">
+                            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 rounded-full transition-all duration-300" style="width: 30%"></div>
                         </div>
-                        <div class="flex justify-between items-center mt-1 text-[10px] text-purple-200">
-                            <span>4+ Combo = Thin Slab • 2x+ Chain = Thick Block!</span>
+                        <div class="mt-1.5 text-[10px] text-slate-500">
+                            4+ Combo = Thin Slab • 2x+ Chain = Thick Block
                         </div>
                     </div>
                 </div>
 
                 <!-- Puzzle Mode HUD -->
-                <div id="puzzle-hud" class="hidden mt-3 pt-2 border-t border-purple-700/60">
+                <div id="puzzle-hud" class="hidden pt-2.5 border-t border-[#262b36]">
                     <div class="flex items-center justify-between">
                         <div>
-                            <div class="text-xs text-purple-300">Moves Left:</div>
-                            <div id="puzzle-moves" class="pixel-font text-lg text-yellow-300 mt-0.5">1</div>
+                            <div class="mono-ui text-[10px] text-slate-400 uppercase">Moves Left</div>
+                            <div id="puzzle-moves" class="telemetry-num text-lg font-bold text-amber-300 mt-0.5">1</div>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="undoPuzzleMove()" class="snes-btn px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold border border-amber-300 flex items-center gap-1">
+                            <button type="button" onclick="undoPuzzleMove()" class="snes-btn px-2.5 py-1.5 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-200 text-xs font-bold border border-[#262b36]">
                                 ↩ Undo
                             </button>
-                            <button type="button" onclick="nextPuzzleStage()" class="snes-btn px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold border border-emerald-300 flex items-center gap-1">
+                            <button type="button" onclick="nextPuzzleStage()" class="snes-btn px-2.5 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-[#1c1200] text-xs font-bold border border-amber-300">
                                 Next ⏭
                             </button>
                         </div>
@@ -438,91 +564,89 @@
                 </div>
             </div>
 
-            <!-- Score & Speed Metrics -->
-            <div class="flex-1 snes-card rounded-2xl p-3 grid grid-cols-2 lg:grid-cols-1 gap-2">
-                <div class="bg-purple-950/70 rounded-xl p-2.5 border border-purple-700/60 flex items-center justify-between">
-                    <span class="text-xs text-purple-300 uppercase font-semibold">Score</span>
-                    <span id="hud-score" class="pixel-font text-sm sm:text-base text-yellow-300">000000</span>
+            <!-- 2x2 Tabular Telemetry Grid -->
+            <div class="snes-card rounded-xl p-3 grid grid-cols-2 gap-2">
+                <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+                    <span class="mono-ui text-[10px] text-slate-400 uppercase">Score</span>
+                    <span id="hud-score" class="telemetry-num text-lg font-bold text-slate-100 mt-1">000000</span>
                 </div>
-                <div class="bg-purple-950/70 rounded-xl p-2.5 border border-purple-700/60 flex items-center justify-between">
-                    <span class="text-xs text-purple-300 uppercase font-semibold">High Score</span>
-                    <span id="hud-high" class="pixel-font text-sm sm:text-base text-pink-300">012500</span>
+                <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+                    <span class="mono-ui text-[10px] text-slate-400 uppercase">High Score</span>
+                    <span id="hud-high" class="telemetry-num text-lg font-bold text-amber-400 mt-1">012500</span>
                 </div>
-                <div class="bg-purple-950/70 rounded-xl p-2.5 border border-purple-700/60 flex items-center justify-between">
-                    <span id="hud-time-label" class="text-xs text-purple-300 uppercase font-semibold">Time</span>
-                    <span id="hud-time" class="pixel-font text-xs sm:text-sm text-cyan-300">00:00</span>
+                <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+                    <span id="hud-time-label" class="mono-ui text-[10px] text-slate-400 uppercase">Time</span>
+                    <span id="hud-time" class="telemetry-num text-base font-bold text-cyan-300 mt-1">00:00</span>
                 </div>
-                <div class="bg-purple-950/70 rounded-xl p-2.5 border border-purple-700/60 flex items-center justify-between">
-                    <span class="text-xs text-purple-300 uppercase font-semibold">Speed / Max Chain</span>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="changeSpeed(-1)" class="snes-btn px-2 py-0.5 rounded bg-purple-800 hover:bg-purple-700 text-xs font-bold text-white border border-purple-400" title="Slow Down">-</button>
-                        <span id="hud-speed" class="pixel-font text-xs text-emerald-300 min-w-[42px] text-center">Lv.1</span>
-                        <button type="button" onclick="changeSpeed(1)" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs font-bold text-white border border-emerald-400" title="Speed Up">+</button>
-                        <span class="text-purple-500">|</span>
-                        <span id="hud-maxchain" class="pixel-font text-xs text-amber-300">1x</span>
+                <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+                    <span class="mono-ui text-[10px] text-slate-400 uppercase">Speed / Chain</span>
+                    <div class="flex items-center justify-between gap-1 mt-1">
+                        <div class="flex items-center gap-1">
+                            <span id="hud-speed" class="telemetry-num text-xs font-bold text-emerald-300">Lv.1</span>
+                            <span class="text-slate-600 text-xs">·</span>
+                            <span id="hud-maxchain" class="telemetry-num text-xs font-bold text-amber-300">1x</span>
+                        </div>
+                        <div class="flex items-center gap-0.5">
+                            <button type="button" onclick="changeSpeed(-1)" class="snes-btn w-5 h-5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]" title="Slow Down">-</button>
+                            <button type="button" onclick="changeSpeed(1)" class="snes-btn w-5 h-5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]" title="Speed Up">+</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </aside>
 
-        <!-- Center: The Playfield(s) - 1P & 2P VS Split Screen -->
-        <section class="order-1 lg:order-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <!-- 1P Player Board -->
-            <div id="board-frame" class="relative snes-frame rounded-2xl p-2 sm:p-3 bg-slate-950 transition-all">
-                <!-- Stop Time / Chain Banner Bar -->
-                <div class="flex items-center justify-between px-1 pb-2 text-xs gap-1.5">
+        <!-- Center Dual-Board PVM Stage -->
+        <section class="order-1 lg:order-2 flex flex-col sm:flex-row items-center sm:items-start justify-center gap-3.5">
+            <!-- 1P Monitor Bezel -->
+            <div id="board-frame" class="relative snes-frame rounded-xl p-2.5 transition-all">
+                <div class="flex items-center justify-between px-0.5 pb-2 gap-2 border-b border-[#262b36] mb-1.5">
                     <div class="flex items-center gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded bg-pink-600 text-[10px] font-bold text-white border border-pink-300">1P LIP</span>
-                        <span id="stop-timer-badge" class="font-bold text-cyan-300 text-[11px]">SPEED: LV.1</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-500 mono-ui text-[10px] font-bold text-[#1c1200]">1P LIP</span>
+                        <span id="stop-timer-badge" class="mono-ui font-semibold text-cyan-300 text-[10px]">SPEED: LV.1</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <button type="button" onclick="changeSpeed(-1)" class="snes-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-500 font-bold" title="Decrease Speed">
-                            🐢 -
-                        </button>
-                        <button type="button" onclick="changeSpeed(1)" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-[11px] text-white border border-emerald-400 font-bold" title="Increase Speed">
-                            ⚡ +
-                        </button>
-                        <button type="button" onclick="manualRaise()" class="snes-btn px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-600 text-[11px] text-yellow-200 border border-indigo-400 font-bold flex items-center gap-0.5" title="Raise Stack Row (Shift / X)">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.41 18.41L6 17l6-6 6 6-1.41 1.41L12 13.83l-4.59 4.58zm0-6L6 11l6-6 6 6-1.41 1.41L12 7.83l-4.59 4.58z"/></svg>
+                        <button type="button" onclick="changeSpeed(-1)" class="snes-btn w-6 h-6 rounded bg-[#12151b] hover:bg-[#222733] mono-ui text-[10px] text-slate-300 border border-[#262b36] font-bold" title="Decrease Speed">-</button>
+                        <button type="button" onclick="changeSpeed(1)" class="snes-btn w-6 h-6 rounded bg-[#12151b] hover:bg-[#222733] mono-ui text-[10px] text-slate-300 border border-[#262b36] font-bold" title="Increase Speed">+</button>
+                        <button type="button" onclick="manualRaise()" class="snes-btn px-2 h-6 rounded bg-[#12151b] hover:bg-[#222733] mono-ui text-[10px] text-amber-300 border border-[#262b36] font-bold flex items-center gap-0.5" title="Raise Stack Row (Shift / X)">
                             <span>UP</span>
                         </button>
-                        <button type="button" onclick="togglePause()" id="btn-pause" class="snes-btn px-2 py-0.5 rounded bg-purple-800 hover:bg-purple-700 text-[11px] text-white border border-purple-400 font-bold flex items-center gap-0.5" title="Pause Game (P / Esc)">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        <button type="button" onclick="togglePause()" id="btn-pause" class="snes-btn w-6 h-6 rounded bg-[#12151b] hover:bg-[#222733] mono-ui text-[10px] text-slate-200 border border-[#262b36] font-bold flex items-center justify-center" title="Pause Game (P / Esc)">
+                            II
                         </button>
                     </div>
                 </div>
 
                 <!-- Rising Progress Indicator Bar -->
-                <div class="w-full h-1.5 bg-purple-950 rounded-full overflow-hidden mb-1.5 border border-purple-700/60">
-                    <div id="rise-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-pink-400 to-yellow-300 transition-none" style="width: 0%"></div>
+                <div class="w-full h-1 bg-[#0b0d10] rounded-full overflow-hidden mb-2 border border-[#262b36]">
+                    <div id="rise-progress-bar" class="h-full bg-amber-400 transition-none" style="width: 0%"></div>
                 </div>
 
-                <!-- Canvas Wrapper -->
-                <div class="relative rounded-xl overflow-hidden border-2 border-purple-400 shadow-2xl bg-[#120924]">
+                <!-- Playfield Well -->
+                <div class="relative rounded-lg overflow-hidden recessed-well">
                     <canvas id="game-canvas" width="288" height="576" tabindex="0" class="outline-none"></canvas>
                     <div id="crt-layer" class="crt-overlay absolute inset-0"></div>
 
                     <!-- Pause / Game Over / Stage Clear Victory Overlay -->
-                    <div id="canvas-overlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
-                        <div id="overlay-icon" class="text-5xl mb-2 float-anim">👑</div>
-                        <h3 id="overlay-title" class="pixel-font text-base sm:text-lg text-yellow-300 mb-1.5">PAUSED</h3>
-                        <p id="overlay-subtitle" class="text-xs sm:text-sm text-purple-200 mb-4 max-w-xs leading-relaxed">
+                    <div id="canvas-overlay" class="hidden absolute inset-0 bg-[#0b0d10]/92 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
+                        <div id="overlay-icon" class="text-4xl mb-2 float-anim">👑</div>
+                        <h3 id="overlay-title" class="mono-ui text-base sm:text-lg font-bold text-amber-400 mb-1.5">PAUSED</h3>
+                        <p id="overlay-subtitle" class="text-xs sm:text-sm text-slate-300 mb-4 max-w-xs leading-relaxed">
                             The magic panels are waiting for you!
                         </p>
-                        <div id="overlay-stats" class="w-full bg-purple-900/50 border border-purple-500/50 rounded-xl p-3 mb-4 text-xs space-y-1.5 hidden">
-                            <div class="flex justify-between"><span>Score:</span><strong id="final-score" class="text-yellow-300">0</strong></div>
-                            <div class="flex justify-between"><span>Max Chain:</span><strong id="final-chain" class="text-pink-300">1x</strong></div>
-                            <div class="flex justify-between"><span>Panels Cleared:</span><strong id="final-cleared" class="text-cyan-300">0</strong></div>
-                            <div id="overlay-next-row" class="hidden pt-1.5 mt-1.5 border-t border-purple-500/40 flex justify-between items-center">
-                                <span class="text-amber-200">Next Challenger:</span>
+                        <div id="overlay-stats" class="w-full bg-[#12151b] border border-[#262b36] rounded-lg p-3 mb-4 text-xs space-y-1.5 hidden">
+                            <div class="flex justify-between"><span class="text-slate-400">Score:</span><strong id="final-score" class="telemetry-num text-amber-300">0</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Max Chain:</span><strong id="final-chain" class="telemetry-num text-slate-100">1x</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Panels Cleared:</span><strong id="final-cleared" class="telemetry-num text-cyan-300">0</strong></div>
+                            <div id="overlay-next-row" class="hidden pt-1.5 mt-1.5 border-t border-[#262b36] flex justify-between items-center">
+                                <span class="text-slate-400">Next Challenger:</span>
                                 <strong id="next-challenger-name" class="text-emerald-300">Elias</strong>
                             </div>
                         </div>
                         <div class="flex flex-col w-full gap-2">
-                            <button type="button" id="overlay-primary-btn" onclick="handleOverlayPrimary()" class="snes-btn w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-sm border border-pink-300">
+                            <button type="button" id="overlay-primary-btn" onclick="handleOverlayPrimary()" class="snes-btn w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1c1200] font-bold text-xs border border-amber-300">
                                 ▶ RESUME GAME
                             </button>
-                            <button type="button" id="overlay-secondary-btn" onclick="restartGame()" class="snes-btn w-full py-2.5 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-purple-100 font-bold text-xs border border-indigo-400">
+                            <button type="button" id="overlay-secondary-btn" onclick="restartGame()" class="snes-btn w-full py-2 rounded-lg bg-[#181c24] hover:bg-[#222733] text-slate-200 font-bold text-xs border border-[#262b36]">
                                 🔄 Restart from Stage 1
                             </button>
                         </div>
@@ -530,110 +654,109 @@
                 </div>
             </div>
 
-            <!-- 2P Opponent Board (Visible in VS CPU & 2P Human Battle Mode) -->
-            <div id="cpu-board-frame" class="hidden relative snes-frame rounded-2xl p-2 sm:p-3 bg-slate-950 transition-all flex-col items-center">
-                <div class="w-full flex items-center justify-between px-1 pb-2 text-xs gap-2">
+            <!-- 2P / Opponent Monitor Bezel -->
+            <div id="cpu-board-frame" class="hidden relative snes-frame rounded-xl p-2.5 transition-all flex-col items-center">
+                <div class="w-full flex items-center justify-between px-0.5 pb-2 gap-2 border-b border-[#262b36] mb-1.5">
                     <div class="flex items-center gap-1.5 min-w-0">
-                        <span id="cpu-header-avatar" class="text-base shrink-0">🍃</span>
-                        <span id="cpu-header-name" class="font-bold text-pink-300 text-xs truncate max-w-[125px]">2P Furil</span>
+                        <span id="cpu-header-avatar" class="text-sm shrink-0">🍃</span>
+                        <span id="cpu-header-name" class="mono-ui font-bold text-slate-200 text-[11px] truncate max-w-[120px]">2P Furil</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <button type="button" id="btn-p2-raise" onclick="manualRaiseP2()" class="hidden snes-btn px-2 py-0.5 rounded bg-cyan-700 hover:bg-cyan-600 text-[10px] text-white border border-cyan-300 font-bold" title="Raise 2P Stack Row">
-                            ▲ UP
+                        <button type="button" id="btn-p2-raise" onclick="manualRaiseP2()" class="hidden snes-btn px-2 h-6 rounded bg-[#12151b] hover:bg-[#222733] mono-ui text-[10px] text-cyan-300 border border-[#262b36] font-bold" title="Raise 2P Stack Row">
+                            UP
                         </button>
-                        <span id="cpu-status-badge" class="px-2 py-0.5 rounded bg-purple-900 text-[10px] text-yellow-300 border border-purple-500 font-bold shrink-0">
+                        <span id="cpu-status-badge" class="px-1.5 py-0.5 rounded bg-[#0b0d10] mono-ui text-[10px] text-cyan-300 border border-[#262b36] font-bold shrink-0">
                             LV.1 AI
                         </span>
                     </div>
                 </div>
 
-                <div class="w-full h-1.5 bg-purple-950 rounded-full overflow-hidden mb-1.5 border border-purple-700/60">
-                    <div id="cpu-rise-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-none" style="width: 0%"></div>
+                <div class="w-full h-1 bg-[#0b0d10] rounded-full overflow-hidden mb-2 border border-[#262b36]">
+                    <div id="cpu-rise-bar" class="h-full bg-cyan-400 transition-none" style="width: 0%"></div>
                 </div>
 
-                <div class="relative rounded-xl overflow-hidden border-2 border-pink-400/80 shadow-2xl bg-[#120924]">
+                <div class="relative rounded-lg overflow-hidden recessed-well">
                     <canvas id="cpu-canvas" width="288" height="576" tabindex="0" class="outline-none"></canvas>
                     <div class="crt-overlay absolute inset-0"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Right Sidebar: Controls, Active Mechanics & Chain Guide -->
-        <aside class="w-full lg:w-72 flex flex-col gap-2.5 order-3">
-            <!-- Virtual SNES Controller -->
-            <div class="snes-card rounded-2xl p-3 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1">
-                        🎮 SNES Controls
+        <!-- Right Action & Feed Rail -->
+        <aside class="arcade-rail-right w-full flex flex-col gap-3 order-3">
+            <!-- Match Controls & Collapsible Touch Pad -->
+            <div class="snes-card rounded-xl p-3.5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="mono-ui text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Match Controls
                     </span>
-                    <button type="button" onclick="openSettingsModal()" class="text-[11px] font-bold text-yellow-300 hover:text-pink-300 underline cursor-pointer">
-                        ⚙️ Remap Keys / Pad
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="togglePdpTouchPad()" class="mono-ui text-[10px] font-bold text-amber-400 hover:text-amber-300 cursor-pointer">
+                            TOUCH PAD
+                        </button>
+                        <button type="button" onclick="openSettingsModal()" class="mono-ui text-[10px] font-bold text-slate-400 hover:text-slate-200 cursor-pointer">
+                            KEYS
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="swapPanels()" class="snes-btn py-2.5 px-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1c1200] font-bold text-xs border border-amber-300 flex items-center justify-center gap-1.5">
+                        <span class="mono-ui text-[10px] px-1 rounded bg-[#1c1200]/15 font-black">A</span>
+                        <span id="btn-swap-label">SWAP (Space / Z)</span>
+                    </button>
+                    <button type="button" onclick="manualRaise()" class="snes-btn py-2.5 px-2.5 rounded-lg bg-[#181c24] hover:bg-[#222733] text-slate-100 font-bold text-xs border border-[#374051] flex items-center justify-center gap-1.5">
+                        <span class="mono-ui text-[10px] px-1 rounded bg-cyan-500/20 text-cyan-300 font-black">R</span>
+                        <span id="btn-raise-label">RAISE (Shift / X)</span>
                     </button>
                 </div>
 
-                <!-- Touch Controller Row -->
-                <div class="flex items-center justify-between gap-2 my-1">
-                    <!-- D-Pad (Inline SVG Arrows) -->
-                    <div class="grid grid-cols-3 gap-1 w-28 h-28 bg-purple-950/80 p-1.5 rounded-2xl border border-purple-700 shrink-0">
-                        <div></div>
-                        <button type="button" onclick="moveCursor(0, -1)" class="snes-btn bg-slate-700 active:bg-pink-600 rounded-lg flex items-center justify-center text-white font-bold">
-                            ▲
-                        </button>
-                        <div></div>
-                        <button type="button" onclick="moveCursor(-1, 0)" class="snes-btn bg-slate-700 active:bg-pink-600 rounded-lg flex items-center justify-center text-white font-bold">
-                            ◀
-                        </button>
-                        <div class="bg-slate-800 rounded-full m-1.5 border border-slate-600"></div>
-                        <button type="button" onclick="moveCursor(1, 0)" class="snes-btn bg-slate-700 active:bg-pink-600 rounded-lg flex items-center justify-center text-white font-bold">
-                            ▶
-                        </button>
-                        <div></div>
-                        <button type="button" onclick="moveCursor(0, 1)" class="snes-btn bg-slate-700 active:bg-pink-600 rounded-lg flex items-center justify-center text-white font-bold">
-                            ▼
-                        </button>
-                        <div></div>
-                    </div>
+                <button type="button" onclick="triggerShockSample()" id="btn-garbage-test" class="snes-btn py-1.5 px-2.5 rounded-lg bg-[#0b0d10] hover:bg-[#181c24] text-slate-300 text-[11px] mono-ui border border-[#262b36] flex items-center justify-center gap-1.5">
+                    🧱 Drop Garbage Block
+                </button>
 
-                    <!-- Action Buttons (A/B + L/R) -->
-                    <div class="flex flex-col gap-2 flex-1">
-                        <button type="button" onclick="swapPanels()" class="snes-btn py-3 px-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-xs border border-pink-300 flex items-center justify-center gap-1.5 shadow-lg">
-                            <span class="w-5 h-5 rounded-full bg-yellow-300 text-rose-900 font-black flex items-center justify-center text-[10px]">A</span>
-                            <span id="btn-swap-label">SWAP (Space / Z)</span>
-                        </button>
-                        <button type="button" onclick="manualRaise()" class="snes-btn py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 text-white font-bold text-xs border border-indigo-300 flex items-center justify-center gap-1.5">
-                            <span class="w-5 h-5 rounded-full bg-cyan-300 text-indigo-950 font-black flex items-center justify-center text-[10px]">R</span>
-                            <span id="btn-raise-label">RAISE (Shift / X)</span>
-                        </button>
-                        <button type="button" onclick="triggerShockSample()" id="btn-garbage-test" class="snes-btn py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-200 text-[11px] border border-purple-500/50 flex items-center justify-center gap-1">
-                            🧱 Drop Garbage Block
-                        </button>
+                <!-- Touch D-Pad (Visible on mobile by default, toggleable on desktop) -->
+                <div id="pdp-touchpad-drawer" class="pt-2.5 border-t border-[#262b36] flex sm:hidden items-center justify-center">
+                    <div class="grid grid-cols-3 gap-1 w-32 h-28 bg-[#0b0d10] p-1.5 rounded-lg border border-[#262b36]">
+                        <div></div>
+                        <button type="button" onclick="moveCursor(0, -1)" class="snes-btn bg-[#181c24] hover:bg-[#222733] rounded flex items-center justify-center text-slate-200 text-xs font-bold border border-[#262b36]">▲</button>
+                        <div></div>
+                        <button type="button" onclick="moveCursor(-1, 0)" class="snes-btn bg-[#181c24] hover:bg-[#222733] rounded flex items-center justify-center text-slate-200 text-xs font-bold border border-[#262b36]">◀</button>
+                        <div class="bg-[#12151b] rounded-full m-2 border border-[#262b36]"></div>
+                        <button type="button" onclick="moveCursor(1, 0)" class="snes-btn bg-[#181c24] hover:bg-[#222733] rounded flex items-center justify-center text-slate-200 text-xs font-bold border border-[#262b36]">▶</button>
+                        <div></div>
+                        <button type="button" onclick="moveCursor(0, 1)" class="snes-btn bg-[#181c24] hover:bg-[#222733] rounded flex items-center justify-center text-slate-200 text-xs font-bold border border-[#262b36]">▼</button>
+                        <div></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Feed / Chain History & Tips -->
-            <div class="snes-card rounded-2xl p-3 flex-1 flex flex-col justify-between">
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-yellow-300 mb-2 flex items-center gap-1.5">
-                        ✨ Active Chain & Combo Log
-                    </h3>
-                    <div id="event-log" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs">
-                        <div class="bg-purple-950/60 border border-purple-700/60 rounded-lg px-2.5 py-1.5 text-purple-200">
-                            ✨ Click or drag panels directly on the board, or use Arrow Keys + Spacebar!
+            <!-- Live Feed / Chain History & Swatch Legend -->
+            <div class="snes-card rounded-xl p-3.5 flex-1 flex flex-col justify-between gap-3">
+                <div class="flex flex-col min-h-0">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="mono-ui text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Chain &amp; Combo Log
+                        </h3>
+                        <span class="mono-ui text-[10px] text-cyan-300">LIVE</span>
+                    </div>
+                    <div id="event-log" class="feed-scroll space-y-1.5 max-h-44 pr-1 text-[11px]">
+                        <div class="bg-[#0b0d10] border border-[#262b36] rounded-md px-2.5 py-1.5 text-slate-300">
+                            Click/drag panels directly on the board, or use Arrow Keys + Spacebar.
                         </div>
                     </div>
                 </div>
 
                 <!-- Panel Legend -->
-                <div class="mt-3 pt-2 border-t border-purple-800/80">
-                    <div class="text-[11px] text-purple-300 mb-1.5 font-semibold">SNES Magic Panels:</div>
-                    <div class="grid grid-cols-3 gap-1 text-[11px]">
-                        <span class="px-2 py-1 rounded bg-rose-950/80 border border-rose-500/50 text-rose-200">❤️ Heart</span>
-                        <span class="px-2 py-1 rounded bg-emerald-950/80 border border-emerald-500/50 text-emerald-200">🟢 Circle</span>
-                        <span class="px-2 py-1 rounded bg-cyan-950/80 border border-cyan-500/50 text-cyan-200">🔺 Cyan</span>
-                        <span class="px-2 py-1 rounded bg-amber-950/80 border border-amber-500/50 text-amber-200">⭐ Star</span>
-                        <span class="px-2 py-1 rounded bg-purple-950/80 border border-purple-500/50 text-purple-200">💎 Diamond</span>
-                        <span class="px-2 py-1 rounded bg-blue-950/80 border border-blue-500/50 text-blue-200">🔻 Blue</span>
+                <div class="pt-2.5 border-t border-[#262b36]">
+                    <div class="mono-ui text-[10px] text-slate-400 uppercase mb-1.5 font-semibold">Magic Panels</div>
+                    <div class="grid grid-cols-3 gap-1 mono-ui text-[10px]">
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-rose-300">♥ Heart</span>
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-emerald-300">● Circle</span>
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-cyan-300">▲ Cyan</span>
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-amber-300">★ Star</span>
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-purple-300">◆ Gem</span>
+                        <span class="px-2 py-1 rounded bg-[#0b0d10] border border-[#262b36] text-blue-300">! Shock</span>
                     </div>
                 </div>
             </div>
@@ -645,76 +768,75 @@
     <div id="panel-game-pikiinya" role="tabpanel" aria-labelledby="tab-game-pikiinya" class="hidden w-full flex-1 flex flex-col items-center justify-between" inert></div>
 
     <!-- Help / Rules Modal -->
-    <div id="help-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="snes-frame rounded-2xl max-w-lg w-full p-5 bg-[#1b1130] text-white space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-purple-600 pb-3">
+    <div id="help-modal" class="hidden fixed inset-0 bg-[#06080c]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="snes-frame rounded-xl max-w-lg w-full p-5 bg-[#12151b] text-slate-100 space-y-4 max-h-[90dvh] feed-scroll">
+            <div class="flex items-center justify-between border-b border-[#262b36] pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-2xl">🧚‍♀️</span>
-                    <h2 class="pixel-font text-sm sm:text-base text-yellow-300">HOW TO PLAY PANEL DE PON</h2>
+                    <span class="text-xl">🧚‍♀️</span>
+                    <h2 class="mono-ui text-xs sm:text-sm font-bold text-amber-400">HOW TO PLAY PANEL DE PON</h2>
                 </div>
-                <button type="button" onclick="toggleHelpModal(false)" class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold">✕</button>
+                <button type="button" onclick="toggleHelpModal(false)" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
             </div>
 
-            <div class="space-y-3 text-xs sm:text-sm text-purple-100 leading-relaxed">
+            <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                 <p>
                     Released in 1995 for the <strong>Super Famicom (SNES)</strong>, <strong>Panel de Pon</strong> (localized in the West as <em>Tetris Attack</em>) is a fast-paced fairy action puzzle game starring Lip, the Fairy of Flowers.
                 </p>
-                <div class="bg-purple-950/80 p-3 rounded-xl border border-purple-500/50 space-y-2">
-                    <div class="font-bold text-pink-300">🎮 Core Rules & Progressive VS Battle:</div>
-                    <ul class="list-disc list-inside space-y-1 text-xs">
-                        <li>Use the 2-tile white cursor to <strong>swap two horizontal panels</strong> (you can also swap a panel with an empty space!).</li>
+                <div class="bg-[#0b0d10] p-3.5 rounded-lg border border-[#262b36] space-y-2">
+                    <div class="mono-ui text-[11px] font-bold text-amber-400">CORE RULES &amp; PROGRESSIVE VS BATTLE</div>
+                    <ul class="list-disc list-inside space-y-1 text-xs text-slate-300">
+                        <li>Use the 2-tile cursor to <strong>swap two horizontal panels</strong> (including swapping with an empty space).</li>
                         <li>Line up <strong>3 or more matching panels</strong> horizontally or vertically to clear them.</li>
-                        <li><strong>Active Skill Chains:</strong> While matched panels are flashing and popping, keep moving and slide panels underneath falling columns to trigger huge chains!</li>
-                        <li><strong>Progressive VS Ladder:</strong> Defeat each Fairy & Boss across 12+ escalating stages (and infinite Overlord loops beyond Stage 12!). Higher-tier CPUs actively dig through garbage, raise their own stack when low, and set up multi-chains!</li>
-                        <li><strong>Thick Chain Garbage:</strong> 4+ Combos send wide 1-row slabs; 2x+ Chains send thick multi-row blocks where clearing adjacent matches peels off the bottom layer!</li>
+                        <li><strong>Active Skill Chains:</strong> While matched panels are flashing and popping, keep moving and slide panels underneath falling columns to trigger chains.</li>
+                        <li><strong>Progressive VS Ladder:</strong> Defeat each Fairy &amp; Boss across 12+ escalating stages (and Overlord loops beyond Stage 12).</li>
+                        <li><strong>Thick Chain Garbage:</strong> 4+ Combos send wide 1-row slabs; 2x+ Chains send thick multi-row blocks where adjacent matches peel off the bottom layer.</li>
                     </ul>
                 </div>
-                <div class="bg-indigo-950/80 p-3 rounded-xl border border-indigo-500/50 space-y-1 text-xs">
-                    <div class="font-bold text-cyan-300 mb-1">⌨️ 1P / 2P Keyboard, Gamepad & Touch:</div>
-                    <div>• <strong>1P Default Keys:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W A S D</kbd> / Arrows + <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Space</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Z</kbd> Swap + <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">L-Shift</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">X</kbd> Raise</div>
-                    <div>• <strong>2P Default Keys:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">I J K L</kbd> / Numpad + <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Enter</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">/</kbd> Swap + <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">R-Shift</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">.</kbd> Raise</div>
-                    <div>• <strong>Controllers (1P & 2P):</strong> Plug in USB/Bluetooth gamepads — D-Pad/Stick moves, A/B/X swaps, L/R raises!</div>
-                    <div>• <strong>Custom Remap:</strong> Click <strong>⚙️ SETTINGS</strong> anytime to customize every 1P & 2P key!</div>
+                <div class="bg-[#0b0d10] p-3.5 rounded-lg border border-[#262b36] space-y-1.5 text-xs text-slate-300">
+                    <div class="mono-ui text-[11px] font-bold text-cyan-300 mb-1">1P / 2P KEYBOARD, GAMEPAD &amp; TOUCH</div>
+                    <div>• <strong>1P Keys:</strong> <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-amber-300">W A S D</kbd> / Arrows + <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-amber-300">Space</kbd> / <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-amber-300">Z</kbd> Swap + <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-amber-300">L-Shift</kbd> / <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-amber-300">X</kbd> Raise</div>
+                    <div>• <strong>2P Keys:</strong> <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-cyan-300">I J K L</kbd> + <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-cyan-300">Enter</kbd> / <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-cyan-300">/</kbd> Swap + <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-cyan-300">R-Shift</kbd> / <kbd class="mono-ui px-1.5 py-0.5 bg-[#181c24] border border-[#262b36] rounded text-cyan-300">.</kbd> Raise</div>
+                    <div>• <strong>Controllers (1P &amp; 2P):</strong> USB/Bluetooth gamepads supported automatically. Click <strong>KEYS</strong> anytime to remap.</div>
                 </div>
             </div>
 
-            <button type="button" onclick="toggleHelpModal(false)" class="snes-btn w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold text-sm">
+            <button type="button" onclick="toggleHelpModal(false)" class="snes-btn w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1c1200] font-bold text-sm border border-amber-300">
                 Got it, Let's Play!
             </button>
         </div>
     </div>
 
     <!-- Controls, Keybinding & Gamepad Settings Dialog -->
-    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title" class="m-auto p-0 bg-transparent border-0 max-w-2xl w-[95vw] text-white">
-        <div class="snes-frame rounded-2xl w-full p-4 sm:p-5 bg-[#1b1130] text-white space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-purple-600 pb-3">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">⚙️</span>
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title" class="m-auto p-0 bg-transparent border-0 max-w-2xl w-[95vw] text-slate-100">
+        <div class="snes-frame rounded-xl w-full p-4 sm:p-5 bg-[#12151b] text-slate-100 space-y-4 max-h-[90dvh] feed-scroll">
+            <div class="flex items-center justify-between border-b border-[#262b36] pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">⚙️</span>
                     <div>
-                        <h2 id="settings-dialog-title" class="pixel-font text-xs sm:text-sm text-yellow-300">CONTROLS & GAMEPAD SETTINGS</h2>
-                        <p class="text-[11px] text-purple-300 mt-0.5">Click any key slot to rebind • Supports 1P & 2P Keyboard + USB/Bluetooth Controllers</p>
+                        <h2 id="settings-dialog-title" class="mono-ui text-xs sm:text-sm font-bold text-amber-400">CONTROLS &amp; GAMEPAD SETTINGS</h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Click any key slot to rebind • Supports 1P &amp; 2P Keyboard + USB/Bluetooth Controllers</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">✕</button>
+                <button type="button" onclick="closeSettingsModal()" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
             </div>
 
             <!-- Rebinding Listening Banner -->
-            <div id="rebind-prompt" class="hidden bg-pink-600/90 border-2 border-yellow-300 rounded-xl px-3 py-2 text-center text-xs font-bold text-white animate-pulse">
-                ⌨️ Press any key on your keyboard for <span id="rebind-target-label" class="text-yellow-200 underline">1P UP</span>... (Press Esc to cancel)
+            <div id="rebind-prompt" class="hidden bg-amber-500/15 border border-amber-400 rounded-lg px-3 py-2 text-center text-xs font-bold text-amber-200 animate-pulse">
+                ⌨️ Press any key on your keyboard for <span id="rebind-target-label" class="text-amber-300 underline">1P UP</span>... (Press Esc to cancel)
             </div>
 
             <!-- Gamepad Assignment & Live Status -->
-            <div class="bg-purple-950/85 rounded-xl p-3 border border-purple-500/60 space-y-2.5">
+            <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                        🎮 Connected Controllers (D-Pad / Stick + A/B Swap + L/R Raise)
+                    <span class="mono-ui text-[11px] font-bold text-emerald-300">
+                        🎮 CONNECTED CONTROLLERS
                     </span>
-                    <span id="settings-pad-status" class="text-[11px] text-purple-200">Press any controller button to wake up!</span>
+                    <span id="settings-pad-status" class="text-[11px] text-slate-400">Press any controller button to wake up!</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    <label class="flex items-center justify-between gap-2 bg-slate-900/80 rounded-lg px-2.5 py-2 border border-pink-500/40">
-                        <span class="font-bold text-pink-300">1P Controller:</span>
-                        <select id="select-pad-p1" onchange="updatePadAssignment()" class="bg-purple-950 text-white border border-purple-500 rounded-lg px-2 py-1 text-xs">
+                    <label class="flex items-center justify-between gap-2 bg-[#12151b] rounded-md px-2.5 py-2 border border-[#262b36]">
+                        <span class="font-bold text-amber-300">1P Controller:</span>
+                        <select id="select-pad-p1" onchange="updatePadAssignment()" class="bg-[#0b0d10] text-slate-100 border border-[#374051] rounded px-2 py-1 text-xs">
                             <option value="auto">Auto (Pad #1)</option>
                             <option value="none">Keyboard Only</option>
                             <option value="0">Gamepad #1</option>
@@ -723,9 +845,9 @@
                             <option value="3">Gamepad #4</option>
                         </select>
                     </label>
-                    <label class="flex items-center justify-between gap-2 bg-slate-900/80 rounded-lg px-2.5 py-2 border border-cyan-500/40">
+                    <label class="flex items-center justify-between gap-2 bg-[#12151b] rounded-md px-2.5 py-2 border border-[#262b36]">
                         <span class="font-bold text-cyan-300">2P Controller:</span>
-                        <select id="select-pad-p2" onchange="updatePadAssignment()" class="bg-purple-950 text-white border border-purple-500 rounded-lg px-2 py-1 text-xs">
+                        <select id="select-pad-p2" onchange="updatePadAssignment()" class="bg-[#0b0d10] text-slate-100 border border-[#374051] rounded px-2 py-1 text-xs">
                             <option value="auto">Auto (Pad #2)</option>
                             <option value="none">Keyboard Only</option>
                             <option value="0">Gamepad #1</option>
@@ -739,159 +861,161 @@
 
             <!-- Player 1 & Player 2 Keyboard Remapping Columns -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- 1P Keybinds -->
-                <div class="bg-purple-950/75 rounded-xl p-3 border border-pink-500/50 space-y-2">
-                    <div class="flex items-center justify-between border-b border-purple-700/70 pb-1.5">
-                        <span class="text-xs font-bold text-pink-300">🧚‍♀️ Player 1 Keyboard</span>
-                        <span class="text-[10px] text-purple-300">Left Board</span>
+                <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] space-y-2">
+                    <div class="flex items-center justify-between border-b border-[#262b36] pb-1.5">
+                        <span class="mono-ui text-[11px] font-bold text-amber-300">1P KEYBOARD</span>
+                        <span class="mono-ui text-[10px] text-slate-400">Left Board</span>
                     </div>
                     <div id="keybind-list-p1" class="space-y-1.5 text-xs"></div>
                 </div>
 
-                <!-- 2P Keybinds -->
-                <div class="bg-purple-950/75 rounded-xl p-3 border border-cyan-500/50 space-y-2">
-                    <div class="flex items-center justify-between border-b border-purple-700/70 pb-1.5">
-                        <span class="text-xs font-bold text-cyan-300">🌊 Player 2 Keyboard</span>
-                        <span class="text-[10px] text-purple-300">Right Board (2P Battle)</span>
+                <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] space-y-2">
+                    <div class="flex items-center justify-between border-b border-[#262b36] pb-1.5">
+                        <span class="mono-ui text-[11px] font-bold text-cyan-300">2P KEYBOARD</span>
+                        <span class="mono-ui text-[10px] text-slate-400">Right Board (2P Battle)</span>
                     </div>
                     <div id="keybind-list-p2" class="space-y-1.5 text-xs"></div>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-purple-700/60">
-                <button type="button" onclick="resetDefaultControls()" class="snes-btn px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-purple-100 border border-slate-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#262b36]">
+                <button type="button" onclick="resetDefaultControls()" class="snes-btn px-3 py-2 rounded-lg bg-[#181c24] hover:bg-[#222733] text-xs font-bold text-slate-300 border border-[#262b36]">
                     ↺ Reset Default Keys
                 </button>
-                <button type="button" onclick="closeSettingsModal()" class="snes-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-xs sm:text-sm font-bold text-white border border-pink-300">
-                    ✓ Save & Resume
+                <button type="button" onclick="closeSettingsModal()" class="snes-btn px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs sm:text-sm font-bold text-[#1c1200] border border-amber-300">
+                    ✓ Save &amp; Resume
                 </button>
             </div>
         </div>
     </dialog>
 
     <!-- Original SNES OST Jukebox & Track Downloader Dialog -->
-    <dialog id="ost-dialog" closedby="any" aria-labelledby="ost-dialog-title" class="m-auto p-0 bg-transparent border-0 max-w-3xl w-[95vw] text-white">
-        <div class="snes-frame rounded-2xl w-full p-4 sm:p-5 bg-[#1b1130] text-white space-y-3.5 max-h-[90vh] flex flex-col">
-            <div class="flex items-center justify-between border-b border-purple-600 pb-3 shrink-0">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">🎧</span>
+    <dialog id="ost-dialog" closedby="any" aria-labelledby="ost-dialog-title" class="m-auto p-0 bg-transparent border-0 max-w-3xl w-[95vw] text-slate-100">
+        <div class="snes-frame rounded-xl w-full p-4 sm:p-5 bg-[#12151b] text-slate-100 space-y-3.5 max-h-[90dvh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-[#262b36] pb-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">🎧</span>
                     <div>
-                        <h2 id="ost-dialog-title" class="pixel-font text-xs sm:text-sm text-amber-300">ORIGINAL SNES OST JUKEBOX</h2>
-                        <p class="text-[11px] text-purple-300 mt-0.5">Authentic 32 kHz S-DSP / SPC700 hardware rips • Stream MP3 or download .SPC / .MP3</p>
+                        <h2 id="ost-dialog-title" class="mono-ui text-xs sm:text-sm font-bold text-amber-400">ORIGINAL SNES OST JUKEBOX</h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Authentic 32 kHz S-DSP / SPC700 hardware rips • Stream MP3 or download .SPC / .MP3</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeOstModal()" class="w-8 h-8 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">✕</button>
+                <button type="button" onclick="closeOstModal()" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
             </div>
 
             <!-- Audio Source & Auto/Pin Mode Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-950/85 p-3 rounded-xl border border-purple-500/60 shrink-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0b0d10] p-2.5 rounded-lg border border-[#262b36] shrink-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-bold text-purple-300 mr-1">BGM Engine:</span>
-                    <button type="button" id="ost-src-ost" onclick="selectBgmSource('ost')" class="snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border">
+                    <span class="mono-ui text-[10px] font-bold text-slate-400 mr-1 uppercase">Engine:</span>
+                    <button type="button" id="ost-src-ost" onclick="selectBgmSource('ost')" class="snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border">
                         🎻 Original SNES OST
                     </button>
-                    <button type="button" id="ost-src-synth" onclick="selectBgmSource('synth')" class="snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border">
+                    <button type="button" id="ost-src-synth" onclick="selectBgmSource('synth')" class="snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border">
                         🎹 Web Audio Synth
                     </button>
                 </div>
-                <button type="button" id="ost-btn-auto" onclick="pinOstTrack(null)" class="snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border">
+                <button type="button" id="ost-btn-auto" onclick="pinOstTrack(null)" class="snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border">
                     🔄 Auto (Follows Stage &amp; Danger)
                 </button>
             </div>
 
             <!-- Active Context / Status Banner -->
-            <div id="ost-status-banner" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-indigo-500/50 text-xs shrink-0">
+            <div id="ost-status-banner" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0b0d10] border border-[#262b36] text-xs shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span id="ost-status-badge" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px] shrink-0">AUTO</span>
-                    <span id="ost-now-playing-label" class="text-amber-200 font-semibold truncate">Loading OST catalog...</span>
+                    <span id="ost-status-badge" class="mono-ui px-2 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px] shrink-0">AUTO</span>
+                    <span id="ost-now-playing-label" class="text-amber-300 font-semibold truncate">Loading OST catalog...</span>
                 </div>
-                <span id="ost-source-hint" class="text-[11px] text-purple-300">Auto-swaps Normal ↔ Critical! on danger</span>
+                <span id="ost-source-hint" class="text-[11px] text-slate-400">Auto-swaps Normal ↔ Critical! on danger</span>
             </div>
 
             <!-- Game Catalog Tabs -->
             <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2" role="tablist" aria-label="Soundtrack Game Filter">
-                    <button type="button" id="ost-tab-pikiinya" role="tab" onclick="setOstGameFilter('pikiinya')" class="snes-btn px-3 py-1.5 rounded-xl text-xs font-bold border">
+                    <button type="button" id="ost-tab-pikiinya" role="tab" onclick="setOstGameFilter('pikiinya')" class="snes-btn px-3 py-1.5 rounded-md text-xs font-bold border">
                         🐧 Pikiinya! OST (<span id="ost-count-pikiinya">0</span>)
                     </button>
-                    <button type="button" id="ost-tab-pdp" role="tab" onclick="setOstGameFilter('pdp')" class="snes-btn px-3 py-1.5 rounded-xl text-xs font-bold border">
+                    <button type="button" id="ost-tab-pdp" role="tab" onclick="setOstGameFilter('pdp')" class="snes-btn px-3 py-1.5 rounded-md text-xs font-bold border">
                         🧚‍♀️ Panel de Pon OST (<span id="ost-count-pdp">0</span>)
                     </button>
                 </div>
-                <button type="button" id="ost-stop-preview-btn" onclick="stopOstPreview()" class="hidden snes-btn px-2.5 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold border border-rose-400">
+                <button type="button" id="ost-stop-preview-btn" onclick="stopOstPreview()" class="hidden snes-btn px-2.5 py-1 rounded-md bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold border border-rose-400">
                     ⏹ Stop Preview
                 </button>
             </div>
 
             <!-- Scrollable Track List -->
-            <div id="ost-track-list" class="space-y-2 overflow-y-auto pr-1 min-h-[220px] flex-1"></div>
+            <div id="ost-track-list" class="feed-scroll space-y-2 pr-1 min-h-[220px] flex-1"></div>
         </div>
     </dialog>
 
-    <!-- Original SNES ROM (.zip / .fig / .sfc) Emulator Modal -->
     <!-- Online Host / Client Multiplayer Modal -->
-    <div id="online-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border-2 border-cyan-400 rounded-2xl max-w-lg w-full p-5 text-white shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+    <div id="online-modal" class="hidden fixed inset-0 bg-[#06080c]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="snes-frame bg-[#12151b] border border-[#374051] rounded-xl max-w-lg w-full p-5 text-slate-100 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#262b36] pb-3 mb-4">
                 <div class="flex items-center gap-2">
-                    <h2 class="pixel-font text-sm text-cyan-300">🌐 ONLINE MULTIPLAYER</h2>
-                    <span id="online-game-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-pink-600 text-white font-bold">PANEL DE PON</span>
+                    <div>
+                        <div class="mono-ui text-[10px] text-amber-400 uppercase tracking-widest">NETPLAY // WEBSOCKET RELAY</div>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <h2 class="text-sm sm:text-base font-bold text-slate-100">ONLINE LOBBY</h2>
+                            <span id="online-game-badge" class="mono-ui text-[10px] px-2 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-amber-400 font-bold">PANEL DE PON</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="online-ping-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-600">-- ms</span>
-                    <button type="button" onclick="closeOnlineModal()" class="text-slate-300 hover:text-white text-xl font-bold px-2">✕</button>
+                    <span id="online-ping-badge" class="telemetry-num text-[11px] px-2 py-0.5 rounded bg-[#0b0d10] text-cyan-300 border border-[#262b36]">-- ms</span>
+                    <button type="button" onclick="closeOnlineModal()" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
                 </div>
             </div>
 
             <div class="mb-4">
-                <label for="online-player-name" class="block text-xs text-slate-300 font-bold mb-1">Your Player Name</label>
-                <input id="online-player-name" type="text" maxlength="20" placeholder="Player" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                <label for="online-player-name" class="block mono-ui text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">Player Name</label>
+                <input id="online-player-name" type="text" maxlength="20" placeholder="Player" class="w-full px-3 py-2 rounded-lg recessed-well mono-ui text-sm text-slate-100 focus:outline-none focus:border-amber-400" />
             </div>
 
             <div id="online-lobby-idle" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                <div class="bg-slate-800/80 border border-cyan-500/40 rounded-xl p-3 flex flex-col justify-between gap-3">
+                <div class="bg-[#0b0d10] border border-[#262b36] rounded-lg p-3.5 flex flex-col justify-between gap-3">
                     <div>
-                        <div class="text-xs font-bold text-cyan-300 mb-1">🏠 HOST A ROOM</div>
-                        <p class="text-[11px] text-slate-300">Create a room code and invite a friend to play live over the internet.</p>
+                        <div class="mono-ui text-[11px] font-bold text-amber-400 mb-1">HOST A ROOM</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Generate a 4-character room code and invite a friend live.</p>
                     </div>
-                    <button type="button" id="online-host-btn" onclick="handleOnlineHostClick()" class="snes-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs border border-cyan-300">
-                        🏠 Create Room (Host)
+                    <button type="button" id="online-host-btn" onclick="handleOnlineHostClick()" class="snes-btn w-full py-2.5 rounded-md bg-amber-500 hover:bg-amber-400 text-[#1c1200] font-bold mono-ui text-xs border border-amber-300">
+                        CREATE ROOM (HOST)
                     </button>
                 </div>
 
-                <div class="bg-slate-800/80 border border-pink-500/40 rounded-xl p-3 flex flex-col justify-between gap-2">
+                <div class="bg-[#0b0d10] border border-[#262b36] rounded-lg p-3.5 flex flex-col justify-between gap-2.5">
                     <div>
-                        <div class="text-xs font-bold text-pink-300 mb-1">🚀 JOIN A ROOM</div>
-                        <input id="online-join-code" type="text" maxlength="4" placeholder="ABCD" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-600 text-center pixel-font text-sm tracking-widest uppercase text-yellow-300 focus:outline-none focus:border-pink-400" />
+                        <div class="mono-ui text-[11px] font-bold text-cyan-300 mb-1.5">JOIN A ROOM</div>
+                        <input id="online-join-code" type="text" maxlength="4" placeholder="ABCD" class="w-full px-3 py-2 rounded-md bg-[#12151b] border border-[#262b36] text-center mono-ui font-bold text-sm tracking-widest uppercase text-amber-300 focus:outline-none focus:border-cyan-400" />
                     </div>
-                    <button type="button" id="online-join-btn" onclick="handleOnlineJoinClick()" class="snes-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-xs border border-pink-300">
-                        🚀 Join Room (Client)
+                    <button type="button" id="online-join-btn" onclick="handleOnlineJoinClick()" class="snes-btn w-full py-2.5 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-100 font-bold mono-ui text-xs border border-[#374051]">
+                        JOIN ROOM (CLIENT)
                     </button>
                 </div>
             </div>
 
-            <div id="online-lobby-room" class="hidden bg-slate-800/90 border border-cyan-400/50 rounded-xl p-4 mb-4 space-y-3">
+            <div id="online-lobby-room" class="hidden bg-[#0b0d10] border border-[#262b36] rounded-lg p-4 mb-4 space-y-3">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                        <div class="text-[10px] text-slate-400 uppercase font-bold">Room Code</div>
-                        <div id="online-room-code-display" class="pixel-font text-xl text-yellow-300 tracking-widest">----</div>
+                        <div class="mono-ui text-[10px] text-slate-400 uppercase font-bold">Room Code</div>
+                        <div id="online-room-code-display" class="telemetry-num text-2xl font-bold text-amber-400 tracking-widest">----</div>
                     </div>
-                    <button type="button" onclick="copyOnlineInviteLink()" class="snes-btn px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold border border-slate-400 text-cyan-200">
-                        📋 Copy Invite Link
+                    <button type="button" onclick="copyOnlineInviteLink()" class="snes-btn px-3 py-2 rounded-md bg-[#181c24] hover:bg-[#222733] mono-ui text-[11px] font-bold border border-[#374051] text-slate-200">
+                        📋 COPY INVITE LINK
                     </button>
                 </div>
 
-                <div class="text-xs bg-slate-950/70 rounded-lg p-2.5 border border-slate-700 space-y-1">
-                    <div id="online-role-line" class="font-bold text-cyan-300">Role: Host</div>
+                <div class="text-xs bg-[#12151b] rounded-md p-2.5 border border-[#262b36] space-y-1">
+                    <div id="online-role-line" class="mono-ui text-[11px] font-bold text-cyan-300">Role: Host</div>
                     <div id="online-peer-line" class="text-slate-300">Waiting for opponent to join...</div>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button type="button" id="online-start-btn" onclick="handleOnlineStartClick()" class="hidden snes-btn flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold text-xs border border-emerald-200">
-                        ⚔️ START ONLINE MATCH
+                    <button type="button" id="online-start-btn" onclick="handleOnlineStartClick()" class="hidden snes-btn flex-1 py-2.5 rounded-md bg-amber-500 hover:bg-amber-400 text-[#1c1200] font-bold mono-ui text-xs border border-amber-300">
+                        ▶ START ONLINE MATCH
                     </button>
-                    <button type="button" onclick="handleOnlineLeaveClick()" class="snes-btn px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs border border-rose-300">
-                        🚪 Leave
+                    <button type="button" onclick="handleOnlineLeaveClick()" class="snes-btn px-4 py-2.5 rounded-md bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-bold mono-ui text-xs border border-rose-500/40">
+                        LEAVE
                     </button>
                 </div>
             </div>
@@ -900,29 +1024,30 @@
         </div>
     </div>
 
-    <div id="rom-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="snes-frame rounded-2xl max-w-2xl w-full p-5 bg-[#1b1130] text-white space-y-4">
-            <div class="flex items-center justify-between border-b border-purple-600 pb-3">
+    <!-- Original SNES ROM (.zip / .fig / .sfc) Emulator Modal -->
+    <div id="rom-modal" class="hidden fixed inset-0 bg-[#06080c]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="snes-frame rounded-xl max-w-2xl w-full p-5 bg-[#12151b] text-slate-100 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#262b36] pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-2xl">💾</span>
-                    <h2 class="pixel-font text-xs sm:text-sm text-yellow-300">ORIGINAL SNES ROM EMULATOR (.ZIP / .FIG)</h2>
+                    <span class="text-xl">💾</span>
+                    <h2 class="mono-ui text-xs sm:text-sm font-bold text-amber-400">ORIGINAL SNES ROM EMULATOR (.ZIP / .FIG)</h2>
                 </div>
-                <button type="button" onclick="closeRomModal()" class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold">✕</button>
+                <button type="button" onclick="closeRomModal()" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
             </div>
 
-            <div class="space-y-3 text-xs sm:text-sm text-purple-100">
+            <div class="space-y-3 text-xs sm:text-sm text-slate-300">
                 <p>
                     If you want to boot your original <strong>Panel de Pon (J).zip</strong> / <code>.fig</code> or <strong>Pikiinya!_(Japan).zip</strong> / <code>.sfc</code> ROM directly in a WebAssembly SNES emulator, select your file below:
                 </p>
-                <div class="flex flex-wrap items-center gap-3 bg-purple-950/80 p-3 rounded-xl border border-purple-500/50">
-                    <input type="file" id="rom-file-input" accept=".zip,.fig,.sfc,.smc" class="text-xs text-purple-200 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pink-600 file:text-white hover:file:bg-pink-500 cursor-pointer" />
-                    <span id="rom-status" class="text-xs text-yellow-300 font-semibold">Select a .zip / .fig / .sfc ROM from your device!</span>
+                <div class="flex flex-wrap items-center gap-3 bg-[#0b0d10] p-3 rounded-lg border border-[#262b36]">
+                    <input type="file" id="rom-file-input" accept=".zip,.fig,.sfc,.smc" class="text-xs text-slate-200 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border file:border-amber-300 file:text-xs file:font-bold file:bg-amber-500 file:text-[#1c1200] hover:file:bg-amber-400 cursor-pointer" />
+                    <span id="rom-status" class="text-xs text-amber-300 font-semibold">Select a .zip / .fig / .sfc ROM from your device!</span>
                 </div>
-                <div id="emulator-wrapper" class="w-full aspect-[4/3] bg-black rounded-xl overflow-hidden border-2 border-purple-500 flex items-center justify-center relative">
-                    <div id="emulator-placeholder" class="text-center p-6 text-purple-300 space-y-2">
+                <div id="emulator-wrapper" class="w-full aspect-[4/3] bg-[#0b0d10] rounded-lg overflow-hidden border border-[#262b36] flex items-center justify-center relative">
+                    <div id="emulator-placeholder" class="text-center p-6 text-slate-400 space-y-2">
                         <div class="text-4xl">🎮</div>
-                        <div class="font-bold">SNES9x WebAssembly Emulator Ready</div>
-                        <div class="text-xs text-purple-400">Once you choose a SNES ROM file, the original Super Famicom ROM will boot right here.</div>
+                        <div class="font-bold text-slate-200">SNES9x WebAssembly Emulator Ready</div>
+                        <div class="text-xs text-slate-400">Once you choose a SNES ROM file, the original Super Famicom ROM will boot right here.</div>
                     </div>
                     <div id="emulator-target" class="w-full h-full hidden"></div>
                 </div>
@@ -3685,16 +3810,16 @@
             const stopBadge = document.getElementById('stop-timer-badge');
             if (state.mode === 'puzzle') {
                 stopBadge.textContent = 'PUZZLE (' + state.puzzleMovesLeft + ' MOVES)';
-                stopBadge.className = 'font-bold text-amber-300 text-[11px]';
+                stopBadge.className = 'mono-ui font-semibold text-amber-300 text-[10px]';
             } else if (state.stopTime > 0) {
                 stopBadge.textContent = '⏸ STOP: ' + state.stopTime.toFixed(1) + 's';
-                stopBadge.className = 'font-bold text-yellow-300 animate-pulse text-[11px]';
+                stopBadge.className = 'mono-ui font-bold text-amber-300 animate-pulse text-[10px]';
             } else if (danger) {
-                stopBadge.textContent = '⚠️ DANGER!';
-                stopBadge.className = 'font-bold text-rose-400 text-[11px]';
+                stopBadge.textContent = 'DANGER!';
+                stopBadge.className = 'mono-ui font-bold text-rose-400 text-[10px]';
             } else {
                 stopBadge.textContent = 'SPEED: LV.' + state.speedLevel;
-                stopBadge.className = 'font-bold text-cyan-300 text-[11px]';
+                stopBadge.className = 'mono-ui font-semibold text-cyan-300 text-[10px]';
             }
 
             // Update particles & floating badges
@@ -4196,7 +4321,7 @@
             const container = document.getElementById('event-log');
             if (!container) return;
             const item = document.createElement('div');
-            item.className = 'bg-purple-950/70 border border-pink-500/40 rounded-lg px-2.5 py-1 text-purple-100';
+            item.className = 'bg-[#0b0d10] border border-[#262b36] rounded-md px-2.5 py-1.5 text-slate-200';
             item.innerHTML = html;
             container.prepend(item);
             while (container.children.length > 6) {
@@ -4246,18 +4371,21 @@
             if (cpuBadge) {
                 const topDanger = state.cpu.grid[0].some(c => c !== null) || state.cpu.grid[1].some(c => c !== null);
                 if (topDanger) {
-                    cpuBadge.textContent = '⚠️ DANGER!';
-                    cpuBadge.className = 'px-2 py-0.5 rounded bg-rose-700 text-[10px] text-white border border-rose-300 font-bold animate-pulse shrink-0';
+                    cpuBadge.textContent = 'DANGER!';
+                    cpuBadge.className = 'px-1.5 py-0.5 rounded bg-rose-950 mono-ui text-[10px] text-rose-300 border border-rose-500/60 font-bold animate-pulse shrink-0';
                 } else if (state.cpu.stopTime > 0) {
-                    cpuBadge.textContent = '⏸ STOP ' + state.cpu.stopTime.toFixed(1) + 's';
-                    cpuBadge.className = 'px-2 py-0.5 rounded bg-amber-800 text-[10px] text-yellow-200 border border-amber-400 font-bold shrink-0';
+                    cpuBadge.textContent = 'STOP ' + state.cpu.stopTime.toFixed(1) + 's';
+                    cpuBadge.className = 'px-1.5 py-0.5 rounded bg-[#0b0d10] mono-ui text-[10px] text-amber-300 border border-amber-400/50 font-bold shrink-0';
                 } else if (state.mode === 'vs2p') {
                     cpuBadge.textContent = '2P HUMAN';
-                    cpuBadge.className = 'px-2 py-0.5 rounded bg-cyan-900 text-[10px] text-cyan-200 border border-cyan-400 font-bold shrink-0';
+                    cpuBadge.className = 'px-1.5 py-0.5 rounded bg-[#0b0d10] mono-ui text-[10px] text-cyan-300 border border-[#262b36] font-bold shrink-0';
+                } else if (state.mode === 'online') {
+                    cpuBadge.textContent = 'ONLINE';
+                    cpuBadge.className = 'px-1.5 py-0.5 rounded bg-[#0b0d10] mono-ui text-[10px] text-amber-300 border border-[#262b36] font-bold shrink-0';
                 } else {
                     const prof = getCpuProfileForStage(state.fairyStage);
                     cpuBadge.textContent = prof.tierTag + ' AI';
-                    cpuBadge.className = 'px-2 py-0.5 rounded bg-purple-900 text-[10px] text-yellow-300 border border-purple-500 font-bold shrink-0';
+                    cpuBadge.className = 'px-1.5 py-0.5 rounded bg-[#0b0d10] mono-ui text-[10px] text-amber-300 border border-[#262b36] font-bold shrink-0';
                 }
             }
         }
@@ -4283,11 +4411,11 @@
             }
 
             document.querySelectorAll('.mode-tab').forEach(btn => {
-                btn.className = 'mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-800/80 text-purple-200 border border-purple-500';
+                btn.className = 'mode-tab snes-btn mode-pill';
             });
             const activeBtn = document.getElementById('mode-' + newMode);
             if (activeBtn) {
-                activeBtn.className = 'mode-tab snes-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white border border-pink-300';
+                activeBtn.className = 'mode-tab snes-btn mode-pill-active';
             }
 
             const isDualBoard = newMode === 'vs' || newMode === 'vs2p' || newMode === 'online';
@@ -4520,6 +4648,19 @@
             document.getElementById('help-modal').classList.toggle('hidden', !show);
         }
 
+        function togglePdpTouchPad() {
+            const drawer = document.getElementById('pdp-touchpad-drawer');
+            if (!drawer) return;
+            const currentlyHiddenDesktop = drawer.classList.contains('sm:hidden');
+            if (currentlyHiddenDesktop) {
+                drawer.classList.remove('sm:hidden');
+                drawer.classList.add('sm:flex');
+            } else {
+                drawer.classList.add('sm:hidden');
+                drawer.classList.remove('sm:flex');
+            }
+        }
+
         /* ============================================================================
          * 10. SETTINGS DIALOG, CUSTOM KEYBINDINGS, GAMEPAD API & TOUCH/MOUSE
          * ============================================================================ */
@@ -4601,10 +4742,10 @@
                 ACTION_META.forEach(({ key, label }) => {
                     const slots = controlsConfig[playerKey][key] || ['', ''];
                     const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between gap-2 bg-slate-900/80 rounded-lg px-2.5 py-1.5 border border-purple-700/60';
+                    row.className = 'flex items-center justify-between gap-2 bg-[#12151b] rounded-md px-2.5 py-1.5 border border-[#262b36]';
 
                     const lbl = document.createElement('span');
-                    lbl.className = 'text-purple-100 font-semibold text-[11px]';
+                    lbl.className = 'text-slate-200 font-semibold text-[11px]';
                     lbl.textContent = label;
                     row.appendChild(lbl);
 
@@ -4620,8 +4761,8 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isListening
-                            ? 'px-2 py-1 rounded bg-pink-600 text-yellow-200 border border-yellow-300 font-bold text-[10px] min-w-[60px] animate-pulse cursor-pointer'
-                            : 'px-2 py-1 rounded bg-purple-900 hover:bg-purple-700 text-yellow-300 border border-purple-400 font-bold text-[10px] min-w-[60px] cursor-pointer';
+                            ? 'mono-ui px-2 py-1 rounded bg-amber-500 text-[#1c1200] border border-amber-300 font-bold text-[10px] min-w-[60px] animate-pulse cursor-pointer'
+                            : 'mono-ui px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-amber-300 border border-[#374051] font-bold text-[10px] min-w-[60px] cursor-pointer';
                         btn.textContent = isListening ? 'PRESS...' : formatKeyCode(slots[slotIdx]);
                         btn.onclick = () => startKeyRebind(playerKey, key, slotIdx, (playerKey === 'p1' ? '1P ' : '2P ') + label.toUpperCase());
                         btnWrap.appendChild(btn);
@@ -4842,10 +4983,10 @@
             if (!listEl || !srcOstBtn || !srcSynthBtn || !autoBtn) return;
 
             const isOst = audio.bgmSource === 'ost';
-            srcOstBtn.className = 'snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border ' +
-                (isOst ? 'bg-amber-600 text-white border-amber-300' : 'bg-purple-900/70 text-purple-200 border-purple-600');
-            srcSynthBtn.className = 'snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border ' +
-                (!isOst ? 'bg-cyan-700 text-white border-cyan-300' : 'bg-purple-900/70 text-purple-200 border-purple-600');
+            srcOstBtn.className = 'snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border ' +
+                (isOst ? 'bg-amber-500 text-[#1c1200] border-amber-300' : 'bg-[#181c24] text-slate-300 border-[#262b36]');
+            srcSynthBtn.className = 'snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border ' +
+                (!isOst ? 'bg-cyan-500 text-[#031d2b] border-cyan-300' : 'bg-[#181c24] text-slate-300 border-[#262b36]');
 
             const tracks = audio.ostManifest && Array.isArray(audio.ostManifest.tracks) ? audio.ostManifest.tracks : [];
             const pikiCount = tracks.filter((t) => t.game === 'pikiinya').length;
@@ -4854,13 +4995,13 @@
             if (countPdp) countPdp.textContent = String(pdpCount);
 
             if (tabPiki) {
-                tabPiki.className = 'snes-btn px-3 py-1.5 rounded-xl text-xs font-bold border ' +
-                    (ostGameFilter === 'pikiinya' ? 'bg-sky-600 text-white border-sky-300' : 'bg-purple-900/70 text-purple-200 border-purple-600');
+                tabPiki.className = 'snes-btn px-3 py-1.5 rounded-md text-xs font-bold border ' +
+                    (ostGameFilter === 'pikiinya' ? 'bg-cyan-500 text-[#031d2b] border-cyan-300' : 'bg-[#181c24] text-slate-300 border-[#262b36]');
                 tabPiki.setAttribute('aria-selected', ostGameFilter === 'pikiinya' ? 'true' : 'false');
             }
             if (tabPdp) {
-                tabPdp.className = 'snes-btn px-3 py-1.5 rounded-xl text-xs font-bold border ' +
-                    (ostGameFilter === 'pdp' ? 'bg-pink-600 text-white border-pink-300' : 'bg-purple-900/70 text-purple-200 border-purple-600');
+                tabPdp.className = 'snes-btn px-3 py-1.5 rounded-md text-xs font-bold border ' +
+                    (ostGameFilter === 'pdp' ? 'bg-amber-500 text-[#1c1200] border-amber-300' : 'bg-[#181c24] text-slate-300 border-[#262b36]');
                 tabPdp.setAttribute('aria-selected', ostGameFilter === 'pdp' ? 'true' : 'false');
             }
 
@@ -4870,8 +5011,8 @@
 
             const filterPinnedId = audio.pinnedTrackByGame[ostGameFilter] || null;
             const isAutoForFilter = isOst && !filterPinnedId;
-            autoBtn.className = 'snes-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border ' +
-                (isAutoForFilter ? 'bg-emerald-700 text-white border-emerald-300' : 'bg-purple-900/70 text-purple-200 border-purple-600');
+            autoBtn.className = 'snes-btn px-2.5 py-1.5 rounded-md text-xs font-bold border ' +
+                (isAutoForFilter ? 'bg-emerald-600 text-white border-emerald-400' : 'bg-[#181c24] text-slate-300 border-[#262b36]');
 
             const activeGame = window.activeAppGame === 'pikiinya' ? 'pikiinya' : 'pdp';
             const desiredTrack = audio.resolveDesiredTrack(activeGame);
@@ -4934,52 +5075,52 @@
                 const isPinned = isOst && filterPinnedId === track.id;
                 const isActiveTarget = isOst && desiredTrack && desiredTrack.id === track.id;
                 const catStyle = track.category === 'danger'
-                    ? 'bg-rose-800/90 text-rose-200 border-rose-400/60'
+                    ? 'bg-rose-950/90 text-rose-300 border-rose-500/40'
                     : track.category === 'jingle'
-                        ? 'bg-amber-800/90 text-amber-200 border-amber-400/60'
-                        : 'bg-indigo-800/90 text-cyan-200 border-indigo-400/60';
+                        ? 'bg-amber-950/90 text-amber-300 border-amber-500/40'
+                        : 'bg-[#181c24] text-cyan-300 border-[#262b36]';
                 const catLabel = track.category === 'danger' ? 'DANGER' : track.category === 'jingle' ? 'JINGLE' : 'BGM';
                 const rowBorder = isPreviewing
-                    ? 'border-amber-400 bg-amber-950/40'
+                    ? 'border-amber-400 bg-amber-500/10'
                     : isPinned
-                        ? 'border-pink-400 bg-pink-950/35'
+                        ? 'border-cyan-400 bg-cyan-500/10'
                         : isActiveTarget
-                            ? 'border-emerald-400/70 bg-emerald-950/30'
-                            : 'border-purple-700/60 bg-purple-950/55';
+                            ? 'border-emerald-400/70 bg-emerald-500/10'
+                            : 'border-[#262b36] bg-[#0b0d10]';
                 const safeId = escapeOstHtml(track.id);
                 const previewBtnClass = isPreviewing
-                    ? 'bg-rose-600 hover:bg-rose-500 text-white border-rose-300'
-                    : 'bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-400';
+                    ? 'bg-rose-700 hover:bg-rose-600 text-white border-rose-400'
+                    : 'bg-[#181c24] hover:bg-[#222733] text-slate-200 border-[#262b36]';
                 const pinBtnClass = isPinned
-                    ? 'bg-pink-600 hover:bg-pink-500 text-white border-pink-300'
-                    : 'bg-purple-800 hover:bg-purple-700 text-purple-100 border-purple-500';
+                    ? 'bg-amber-500 hover:bg-amber-400 text-[#1c1200] border-amber-300'
+                    : 'bg-[#181c24] hover:bg-[#222733] text-slate-200 border-[#262b36]';
                 const rawSec = Math.max(0, Math.round(Number(track.durationSec || 0)));
                 const durMin = Math.floor(rawSec / 60);
                 const durRem = String(rawSec % 60).padStart(2, '0');
                 const durLabel = String(durMin) + ':' + durRem;
                 const loopTag = track.loopEndSec ? ' • ∞ Seamless Loop' : '';
                 return (
-                    '<div class="rounded-xl p-2.5 border ' + rowBorder + ' flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                    '<div class="rounded-lg p-2.5 border ' + rowBorder + ' flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
                         '<div class="min-w-0">' +
                             '<div class="flex flex-wrap items-center gap-1.5">' +
-                                '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ' + catStyle + '">' + catLabel + '</span>' +
-                                '<span class="text-xs sm:text-sm font-bold text-white truncate">' + escapeOstHtml(track.title) + '</span>' +
-                                (isPinned ? '<span class="px-1.5 py-0.5 rounded bg-pink-700 text-[10px] font-bold text-white">📌 PINNED</span>' : '') +
-                                (!isPinned && isActiveTarget ? '<span class="px-1.5 py-0.5 rounded bg-emerald-700 text-[10px] font-bold text-white">▶ ACTIVE</span>' : '') +
+                                '<span class="mono-ui px-1.5 py-0.5 rounded text-[10px] font-bold border ' + catStyle + '">' + catLabel + '</span>' +
+                                '<span class="text-xs sm:text-sm font-bold text-slate-100 truncate">' + escapeOstHtml(track.title) + '</span>' +
+                                (isPinned ? '<span class="mono-ui px-1.5 py-0.5 rounded bg-amber-500 text-[#1c1200] text-[10px] font-bold">PINNED</span>' : '') +
+                                (!isPinned && isActiveTarget ? '<span class="mono-ui px-1.5 py-0.5 rounded bg-emerald-700 text-[10px] font-bold text-white">ACTIVE</span>' : '') +
                             '</div>' +
-                            '<div class="text-[11px] text-purple-300 mt-0.5">' +
+                            '<div class="text-[11px] text-slate-400 mt-0.5">' +
                                 escapeOstHtml(track.subtitle) + ' • ' + durLabel + ' • 32 kHz S-DSP' + loopTag +
                             '</div>' +
                         '</div>' +
                         '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-                            '<button type="button" onclick="toggleOstPreview(\'' + safeId + '\')" class="snes-btn px-2 py-1 rounded-lg text-[11px] font-bold border ' + previewBtnClass + '">' +
+                            '<button type="button" onclick="toggleOstPreview(\'' + safeId + '\')" class="snes-btn px-2 py-1 rounded-md mono-ui text-[11px] font-bold border ' + previewBtnClass + '">' +
                                 (isPreviewing ? '⏹ Stop' : '▶ Preview') +
                             '</button>' +
-                            '<button type="button" onclick="pinOstTrack(\'' + (isPinned ? '' : safeId) + '\')" class="snes-btn px-2 py-1 rounded-lg text-[11px] font-bold border ' + pinBtnClass + '">' +
+                            '<button type="button" onclick="pinOstTrack(\'' + (isPinned ? '' : safeId) + '\')" class="snes-btn px-2 py-1 rounded-md mono-ui text-[11px] font-bold border ' + pinBtnClass + '">' +
                                 (isPinned ? '✓ Unpin' : '📌 Pin') +
                             '</button>' +
-                            '<a href="' + escapeOstHtml(track.mp3) + '" download class="snes-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-400/70">⬇ MP3</a>' +
-                            '<a href="' + escapeOstHtml(track.spc) + '" download class="snes-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/50">⬇ SPC</a>' +
+                            '<a href="' + escapeOstHtml(track.mp3) + '" download class="snes-btn px-2 py-1 rounded-md mono-ui text-[11px] font-bold bg-[#181c24] hover:bg-[#222733] text-emerald-300 border border-[#262b36]">⬇ MP3</a>' +
+                            '<a href="' + escapeOstHtml(track.spc) + '" download class="snes-btn px-2 py-1 rounded-md mono-ui text-[11px] font-bold bg-[#181c24] hover:bg-[#222733] text-amber-300 border border-[#262b36]">⬇ SPC</a>' +
                         '</div>' +
                     '</div>'
                 );
@@ -5753,8 +5894,8 @@
             if (gameBadge) {
                 gameBadge.textContent = activeGame === 'pikiinya' ? 'PIKIINYA!' : 'PANEL DE PON';
                 gameBadge.className = activeGame === 'pikiinya'
-                    ? 'text-[10px] px-2 py-0.5 rounded-full bg-cyan-600 text-white font-bold'
-                    : 'text-[10px] px-2 py-0.5 rounded-full bg-pink-600 text-white font-bold';
+                    ? 'mono-ui text-[10px] px-2 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-cyan-300 font-bold'
+                    : 'mono-ui text-[10px] px-2 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-amber-400 font-bold';
             }
             if (pingBadge) {
                 pingBadge.textContent = client.pingMs !== null ? (client.pingMs + ' ms') : '-- ms';

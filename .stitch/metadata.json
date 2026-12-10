@@ -1,0 +1,22 @@
+{
+  "projectId": "13555392236217033323",
+  "title": "SNES Puzzle Arcade — Panel de Pon & Pikiinya!",
+  "designSystem": "assets/586b469ad27f44cbb749d55edf137808",
+  "designSystemName": "PVM Studio Cockpit",
+  "screens": [
+    {
+      "slug": "pdp-arcade",
+      "screenId": "a0e71a44c90d4f4086430738305fc549",
+      "title": "Panel de Pon / Pikiinya! PVM Studio Cockpit",
+      "html": ".stitch/designs/pdp-arcade.html",
+      "screenshot": ".stitch/designs/pdp-arcade.png"
+    },
+    {
+      "slug": "pikiinya-arcade",
+      "screenId": "3ede433a071542a8a00c96d270a84f4f",
+      "title": "Pikiinya! Online & Andes VS Arena",
+      "html": ".stitch/designs/pikiinya-arcade.html",
+      "screenshot": ".stitch/designs/pikiinya-arcade.png"
+    }
+  ]
+}

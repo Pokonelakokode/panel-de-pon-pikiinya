@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIKIINYA! (1997) // Dual-Board Online &amp; Andes VS Arena</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#37393d",
+            "secondary-fixed": "#c4e7ff",
+            "on-background": "#e2e2e6",
+            "on-surface-variant": "#d8c3ad",
+            "on-primary-fixed": "#2a1700",
+            "primary-fixed-dim": "#ffb95f",
+            "on-error": "#690005",
+            "outline-variant": "#534434",
+            "inverse-on-surface": "#2f3034",
+            "surface-container": "#1e2023",
+            "inverse-primary": "#855300",
+            "on-secondary-container": "#00374d",
+            "surface-dim": "#111317",
+            "tertiary-fixed": "#c5e7ff",
+            "secondary-fixed-dim": "#7bd0ff",
+            "on-primary-container": "#613b00",
+            "on-secondary": "#00354a",
+            "surface-variant": "#333538",
+            "surface-container-highest": "#333538",
+            "surface-tint": "#ffb95f",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "background": "#111317",
+            "primary": "#ffc174",
+            "on-primary-fixed-variant": "#653e00",
+            "surface": "#111317",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "primary-container": "#f59e0b",
+            "tertiary-container": "#1abdff",
+            "inverse-surface": "#e2e2e6",
+            "on-tertiary-fixed": "#001e2d",
+            "primary-fixed": "#ffddb8",
+            "on-primary": "#472a00",
+            "surface-container-low": "#1a1c1f",
+            "tertiary": "#8fd5ff",
+            "secondary-container": "#00a6e0",
+            "surface-container-lowest": "#0c0e11",
+            "on-tertiary": "#00344a",
+            "on-tertiary-container": "#004966",
+            "outline": "#a08e7a",
+            "on-surface": "#e2e2e6",
+            "secondary": "#7bd0ff",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "on-secondary-fixed": "#001e2c",
+            "on-secondary-fixed-variant": "#004c69",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#282a2d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["JetBrains Mono"],
+            "display-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Geist"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "body-md": ["Geist"],
+            "label-md": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .pvm-recessed {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- 1. Compact Unified Top Console Bar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant w-full px-space-md h-12 flex justify-between items-center shrink-0 z-30">
+<!-- Left: Game Switcher -->
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg p-0.5">
+<button class="px-2.5 py-1 rounded-DEFAULT bg-primary-container text-on-primary-fixed font-label-md text-label-md font-bold tracking-wider transition-all duration-150 active:scale-95">
+          Pikiinya!
+        </button>
+<button class="px-2.5 py-1 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all duration-150 active:scale-95">
+          Panel de Pon
+        </button>
+</div>
+<!-- Mode Strip -->
+<nav class="hidden xl:flex items-center gap-1 ml-2">
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Andes VS</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">2P VS</a>
+<a class="px-2 py-1 font-label-md text-label-md text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 font-bold transition-all duration-150" href="#">Online</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Stage Clear</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Endless</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Endurance</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">2-Min</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Puzzle/Maker</a>
+<a class="px-2 py-1 font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-DEFAULT transition-all duration-150" href="#">Lecture</a>
+</nav>
+</div>
+<!-- Right: Utility Dock -->
+<div class="flex items-center gap-1">
+<button class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 mr-1 rounded-lg bg-surface-container-high border border-outline-variant text-primary font-label-sm text-label-sm hover:bg-surface-bright transition-all duration-150 active:scale-95" onclick="toggleLobby()">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+        LOBBY: RM-7K4P
+      </button>
+<button class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="Setup">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="OST">
+<span class="material-symbols-outlined text-[18px]">music_note</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" title="BGM">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" title="SFX">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" title="CRT">
+<span class="material-symbols-outlined text-[18px]">tv</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="Keys">
+<span class="material-symbols-outlined text-[18px]">keyboard</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="ROM">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="Help">
+<span class="material-symbols-outlined text-[18px]">help</span>
+</button>
+</div>
+</header>
+<!-- 2. Three-Zone Arcade Cockpit Grid -->
+<main class="flex-1 w-full max-w-[1600px] mx-auto p-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Telemetry Rail (3 cols) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Rival / Online Opponent Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ANDES VS // ONLINE</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-secondary tabular-nums">24ms</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary">1P // YOU</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">KAZUMA_97</span>
+</div>
+<div class="flex items-center gap-2 font-display-lg-mobile text-display-lg-mobile tabular-nums">
+<span class="text-primary">2</span>
+<span class="text-outline text-headline-sm">:</span>
+<span class="text-secondary">1</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-secondary">2P // RIVAL</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">PIKI_PRO</span>
+</div>
+</div>
+</section>
+<!-- 2x2 Tabular Telemetry Readout Grid -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1P TELEMETRY</h2>
+<span class="px-1.5 py-0.5 rounded-lg bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary">60FPS</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed">
+<div class="font-label-sm text-label-sm text-on-surface-variant">SCORE</div>
+<div class="font-headline-md text-headline-md text-primary tabular-nums mt-0.5">048,920</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed">
+<div class="font-label-sm text-label-sm text-on-surface-variant">BEST</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums mt-0.5">112,400</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed">
+<div class="font-label-sm text-label-sm text-on-surface-variant">TIME</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums mt-0.5">01:42.8</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed">
+<div class="font-label-sm text-label-sm text-on-surface-variant">SPEED / CHAIN</div>
+<div class="font-headline-md text-headline-md text-secondary tabular-nums mt-0.5">LV.4 / 3x</div>
+</div>
+</div>
+</section>
+<!-- Action Switches -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex gap-space-sm">
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-all duration-150 active:scale-95 flex items-center justify-center gap-1.5" id="pauseBtn" onclick="togglePause()">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>PAUSE</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-all duration-150 active:scale-95 flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>RESTART</span>
+</button>
+</section>
+</aside>
+<!-- Center Dual-Board Stage (6 cols) -->
+<section class="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- 1P PVM CRT Playfield -->
+<div class="flex flex-col gap-space-sm">
+<!-- Integrated Top Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-primary font-bold">1P // KAZUMA_97</span>
+<span class="px-1 py-0.5 rounded-DEFAULT bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">6x12</span>
+</div>
+<div class="font-label-sm text-label-sm text-error mt-0.5 tabular-nums">GARBAGE: 02</div>
+</div>
+<!-- Compact 2x2 NEXT Piece Preview -->
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NEXT</span>
+<div class="w-9 h-9 bg-surface-container border border-outline-variant rounded-DEFAULT p-1 grid grid-cols-2 gap-0.5">
+<div class="bg-secondary-container rounded-DEFAULT border border-secondary"></div>
+<div class="bg-primary-container rounded-DEFAULT border border-primary"></div>
+<div class="bg-surface-container-lowest rounded-DEFAULT"></div>
+<div class="bg-secondary-container rounded-DEFAULT border border-secondary"></div>
+</div>
+</div>
+</div>
+<!-- Recessed PVM CRT Bezel -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-lg p-2 pvm-recessed overflow-hidden">
+<div class="crt-scanlines pointer-events-none absolute inset-0 z-10"></div>
+<!-- 6x10 Visual Playfield Grid -->
+<div class="grid grid-cols-6 gap-1 relative z-0">
+<!-- Empty top rows -->
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<!-- Falling Pair -->
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-fixed"></div>
+</div>
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary-fixed rounded-DEFAULT"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<!-- Mid Stack -->
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<!-- Row with Poacher Cage & Ice Blocks -->
+<div class="aspect-square bg-surface-container-high border border-outline rounded-DEFAULT flex items-center justify-center" title="Poacher Cage">
+<div class="w-3/4 h-3/4 border-2 border-primary-fixed-dim grid grid-cols-2 gap-0.5 p-0.5">
+<div class="bg-error"></div><div class="bg-error"></div>
+</div>
+</div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center" title="Ice Block">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-tertiary-container border border-tertiary rounded-DEFAULT flex items-center justify-center" title="Frozen Penguin">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed border border-tertiary-fixed"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<!-- Bottom Stack -->
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center" title="Sleeping Penguin">
+<div class="w-3 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+<div class="aspect-square bg-tertiary-container border border-tertiary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed border border-tertiary-fixed"></div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline rounded-DEFAULT flex items-center justify-center">
+<div class="w-3/4 h-3/4 border-2 border-primary-fixed-dim"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2P PVM CRT Playfield -->
+<div class="flex flex-col gap-space-sm">
+<!-- Integrated Top Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-bold">2P // PIKI_PRO</span>
+<span class="px-1 py-0.5 rounded-DEFAULT bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">6x12</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 tabular-nums">GARBAGE: 00</div>
+</div>
+<!-- Compact 2x2 NEXT Piece Preview -->
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NEXT</span>
+<div class="w-9 h-9 bg-surface-container border border-outline-variant rounded-DEFAULT p-1 grid grid-cols-2 gap-0.5">
+<div class="bg-tertiary-container rounded-DEFAULT border border-tertiary"></div>
+<div class="bg-surface-container-lowest rounded-DEFAULT"></div>
+<div class="bg-primary-container rounded-DEFAULT border border-primary"></div>
+<div class="bg-tertiary-container rounded-DEFAULT border border-tertiary"></div>
+</div>
+</div>
+</div>
+<!-- Recessed PVM CRT Bezel -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-lg p-2 pvm-recessed overflow-hidden">
+<div class="crt-scanlines pointer-events-none absolute inset-0 z-10"></div>
+<div class="grid grid-cols-6 gap-1 relative z-0">
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-tertiary-container border border-tertiary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed border border-tertiary-fixed"></div>
+</div>
+<div class="aspect-square bg-tertiary-container border border-tertiary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed border border-tertiary-fixed"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-surface-dim/40 rounded-DEFAULT"></div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-outline rounded-DEFAULT flex items-center justify-center">
+<div class="w-3/4 h-3/4 border-2 border-primary-fixed-dim"></div>
+</div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+<div class="aspect-square bg-tertiary-container border border-tertiary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed border border-tertiary-fixed"></div>
+</div>
+<div class="aspect-square bg-primary-container border border-primary rounded-DEFAULT flex items-center justify-center">
+<div class="w-3 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+<div class="aspect-square bg-secondary-container border border-secondary rounded-DEFAULT flex items-center justify-center">
+<div class="w-2 h-2 bg-secondary-fixed rotate-45"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Action & Feed Rail (3 cols) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Pikiinya! Rules Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">PIKIINYA! RULES</h2>
+<span class="font-label-sm text-label-sm text-primary">CONTROLS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Slide ice blocks to rescue sleeping penguins and shatter poacher cages. Chain 3+ clears to send Andes garbage.
+        </p>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/60">
+<span class="font-body-sm text-body-sm text-on-surface">Move</span>
+<div class="flex gap-1">
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Left</kbd>
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Right</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/60">
+<span class="font-body-sm text-body-sm text-on-surface">Rotate CW</span>
+<div class="flex gap-1">
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Space</kbd>
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Z</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/60">
+<span class="font-body-sm text-body-sm text-on-surface">Rotate CCW</span>
+<div class="flex gap-1">
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Shift</kbd>
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">X</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-sm text-body-sm text-on-surface">Drop / Slam</span>
+<div class="flex gap-1">
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Down</kbd>
+<kbd class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-primary">Up</kbd>
+</div>
+</div>
+</div>
+</section>
+<!-- Scrollable Andes Log Feed -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">ANDES LOG</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIVE</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed h-44 overflow-y-auto space-y-2 font-label-md text-label-md">
+<div class="flex justify-between text-on-surface-variant">
+<span>[01:42] 1P 3x CHAIN!</span>
+<span class="text-primary">+2 GARBAGE</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>[01:28] 2P CAGE SHATTER</span>
+<span class="text-secondary">+800 PTS</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>[01:10] SPEED UP LV.4</span>
+<span class="text-on-surface">SYSTEM</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>[00:54] 1P PENGUIN RESCUE</span>
+<span class="text-primary">+1,200</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>[00:12] ROUND 3 START</span>
+<span class="text-on-surface">RM-7K4P</span>
+</div>
+</div>
+</section>
+</aside>
+</main>
+<!-- 3. Clean Online Host/Client Lobby Card Preview (Modal Overlay) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-dim/80 backdrop-blur-sm p-space-md" id="lobbyModal">
+<div class="w-full max-w-md bg-surface-container-low border border-outline-variant rounded-xl p-space-lg">
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary">NETPLAY // P2P WEBRTC</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">ONLINE LOBBY</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-secondary tabular-nums flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            24ms
+          </span>
+<button class="p-1 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" onclick="toggleLobby()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Player Name Input -->
+<div class="mb-space-md">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">PLAYER NAME</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-label-lg text-label-lg text-on-surface focus:border-primary focus:ring-0 pvm-recessed" type="text" value="KAZUMA_97"/>
+</div>
+<!-- Create Room (Host) vs Join Room (Client) -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-md">
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold transition-all duration-150 active:scale-95" id="hostTab" onclick="setLobbyMode('host')">
+          CREATE ROOM (HOST)
+        </button>
+<button class="py-2 px-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 active:scale-95" id="clientTab" onclick="setLobbyMode('client')">
+          JOIN ROOM (CLIENT)
+        </button>
+</div>
+<!-- 4-Character Room Code & Copy Invite Link -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm pvm-recessed mb-space-md flex items-center justify-between gap-2">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ROOM CODE</div>
+<input class="w-24 bg-transparent border-0 p-0 font-headline-md text-headline-md text-primary tracking-widest uppercase focus:ring-0 tabular-nums" maxlength="4" type="text" value="7K4P"/>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-bright transition-all duration-150 active:scale-95 flex items-center gap-1.5" id="copyBtn" onclick="copyInvite()">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>COPY INVITE LINK</span>
+</button>
+</div>
+<!-- Start Online Match CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold hover:bg-primary transition-all duration-150 active:scale-95 flex items-center justify-center gap-2" onclick="toggleLobby()">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>START ONLINE MATCH</span>
+</button>
+</div>
+</div>
+<script>
+    function toggleLobby() {
+      const modal = document.getElementById('lobbyModal');
+      modal.classList.toggle('hidden');
+    }
+
+    function setLobbyMode(mode) {
+      const hostTab = document.getElementById('hostTab');
+      const clientTab = document.getElementById('clientTab');
+      if (mode === 'host') {
+        hostTab.className = 'py-2 px-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold transition-all duration-150 active:scale-95';
+        clientTab.className = 'py-2 px-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 active:scale-95';
+      } else {
+        clientTab.className = 'py-2 px-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold transition-all duration-150 active:scale-95';
+        hostTab.className = 'py-2 px-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 active:scale-95';
+      }
+    }
+
+    function copyInvite() {
+      const btn = document.getElementById('copyBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-primary">check</span><span class="text-primary">COPIED</span>';
+      setTimeout(() => { btn.innerHTML = original; }, 1500);
+    }
+
+    let paused = false;
+    function togglePause() {
+      paused = !paused;
+      const btn = document.getElementById('pauseBtn');
+      btn.innerHTML = paused
+        ? '<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span><span class="text-primary">RESUME</span>'
+        : '<span class="material-symbols-outlined text-[16px]">pause</span><span>PAUSE</span>';
+    }
+  </script>
+</body></html>

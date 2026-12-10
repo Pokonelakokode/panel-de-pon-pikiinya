@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PANEL DE PON / PIKIINYA! — Studio PVM Arcade Cockpit</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#111317",
+            "on-tertiary-container": "#004966",
+            "on-primary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#004c69",
+            "secondary-container": "#00a6e0",
+            "on-secondary-container": "#00374d",
+            "surface-dim": "#111317",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#8fd5ff",
+            "error-container": "#93000a",
+            "secondary-fixed": "#c4e7ff",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "tertiary-container": "#1abdff",
+            "inverse-on-surface": "#2f3034",
+            "surface-container": "#1e2023",
+            "outline-variant": "#534434",
+            "on-primary-fixed-variant": "#653e00",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-tint": "#ffb95f",
+            "on-secondary-fixed": "#001e2c",
+            "surface": "#111317",
+            "primary-fixed": "#ffddb8",
+            "primary-container": "#f59e0b",
+            "outline": "#a08e7a",
+            "on-secondary": "#00354a",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "on-primary": "#472a00",
+            "on-background": "#e2e2e6",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "primary": "#ffc174",
+            "secondary-fixed-dim": "#7bd0ff",
+            "on-surface-variant": "#d8c3ad",
+            "on-surface": "#e2e2e6",
+            "surface-container-lowest": "#0c0e11",
+            "inverse-surface": "#e2e2e6",
+            "secondary": "#7bd0ff",
+            "on-tertiary-fixed": "#001e2d",
+            "on-tertiary": "#00344a",
+            "surface-bright": "#37393d",
+            "primary-fixed-dim": "#ffb95f",
+            "inverse-primary": "#855300",
+            "surface-variant": "#333538",
+            "on-primary-container": "#613b00",
+            "surface-container-highest": "#333538",
+            "surface-container-low": "#1a1c1f",
+            "surface-container-high": "#282a2d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["JetBrains Mono"],
+            "body-md": ["Geist"],
+            "headline-sm": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "body-lg": ["Geist"],
+            "display-lg": ["JetBrains Mono"],
+            "display-lg-mobile": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.28) 3px,
+        rgba(0, 0, 0, 0.28) 4px
+      );
+      pointer-events: none;
+    }
+    .recessed-well {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom thin scrollbar for activity log */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333538;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #534434;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm antialiased h-screen w-screen overflow-hidden flex flex-col select-none">
+<!-- 1. Compact Unified Top Console Bar (48px) -->
+<header class="flex justify-between items-center w-full px-space-md h-12 shrink-0 bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<!-- Left: Brand & Segmented 2-Game Switcher -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>
+<span class="text-label-lg font-label-lg text-on-surface dark:text-on-surface uppercase tracking-wider font-bold">PANEL DE PON / PIKIINYA!</span>
+</div>
+<div class="hidden sm:flex items-center bg-surface-container-lowest p-0.5 rounded-lg border border-outline-variant">
+<button class="px-space-sm py-1 rounded text-label-sm font-label-sm bg-primary-container text-on-primary font-bold transition-all duration-150 active:scale-95" id="game-pdp" onclick="switchGame('pdp')">Panel de Pon</button>
+<button class="px-space-sm py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150 active:scale-95" id="game-piki" onclick="switchGame('piki')">Pikiinya!</button>
+</div>
+</div>
+<!-- Center: Mode Navigation Pill Strip -->
+<nav class="hidden md:flex items-center gap-space-md h-full">
+<a class="nav-mode text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface px-space-xs py-1 rounded transition-all duration-150 active:scale-95" href="#endless">Endless</a>
+<a class="nav-mode text-label-sm font-label-sm text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 font-bold px-space-xs transition-all duration-150 active:scale-95" href="#vs-cpu">VS CPU</a>
+<a class="nav-mode text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface px-space-xs py-1 rounded transition-all duration-150 active:scale-95" href="#2p-battle">2P Battle</a>
+<a class="nav-mode text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface px-space-xs py-1 rounded transition-all duration-150 active:scale-95" href="#online">Online</a>
+<a class="nav-mode text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface px-space-xs py-1 rounded transition-all duration-150 active:scale-95" href="#2-min-time">2-Min Time</a>
+<a class="nav-mode text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface px-space-xs py-1 rounded transition-all duration-150 active:scale-95" href="#puzzle">Puzzle</a>
+</nav>
+<!-- Right: Compact Utility Icon Dock -->
+<div class="flex items-center gap-1">
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="OST">
+<span class="material-symbols-outlined text-[16px] leading-none">music_note</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">OST</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" title="BGM">
+<span class="material-symbols-outlined text-[16px] leading-none">volume_up</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">BGM</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" title="SFX">
+<span class="material-symbols-outlined text-[16px] leading-none">graphic_eq</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">SFX</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-primary hover:bg-surface-container-high transition-all duration-150 active:scale-95" id="crt-toggle" onclick="toggleCRT()" title="CRT Scanlines">
+<span class="material-symbols-outlined text-[16px] leading-none">tv</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">CRT</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="Keys">
+<span class="material-symbols-outlined text-[16px] leading-none">keyboard</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">Keys</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="ROM Info">
+<span class="material-symbols-outlined text-[16px] leading-none">memory</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">ROM</span>
+</button>
+<button class="flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 active:scale-95" title="Help">
+<span class="material-symbols-outlined text-[16px] leading-none">help</span>
+<span class="text-[8px] font-label-sm leading-none mt-0.5">Help</span>
+</button>
+</div>
+</header>
+<!-- 2. Three-Zone Arcade Cockpit Grid -->
+<main class="flex-1 flex flex-col lg:flex-row gap-gutter p-space-md overflow-hidden">
+<!-- LEFT TELEMETRY RAIL (~280px) -->
+<aside class="w-full lg:w-[280px] shrink-0 flex flex-col gap-space-md overflow-y-auto">
+<!-- Rival / Stage Identity Card -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 bg-surface-container-lowest border border-outline-variant rounded text-label-sm font-label-sm text-primary">STAGE 04</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">VS CPU · NORMAL</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container-lowest border border-outline-variant recessed-well overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="16-bit retro Japanese arcade pixel art character portrait of a determined fairy-like puzzle champion named Lip with a floral crown, framed in a dark studio PVM CRT monitor aesthetic with deep obsidian shadows and warm amber highlights, crisp pixel edges, minimal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFPw0kvdB3jnaPDysn5wfzUk6Z3GW5179Qk8-ejfQHzB3eU-MwUn33Xm6lWgSyhbTY3-cG6o-jtO1JFJd5djy5I7bRZ74v5000GwPX2BT7O3AOfxrE_f62ulHM5TSO4bkq89xJyoD-b3ig5Uvu0kumFCOYUsDJTjXd94VH1gMxYCdWjFKGHRTqm1y-wD25G1I4eu0YDItYVmj14_OdkpkH1r9ZgLfGmjUf-nScQKBjNpkp33pesOppWWvkLG4Bm38"/>
+</div>
+<div class="flex flex-col min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Lip <span class="text-on-surface-variant font-body-sm text-body-sm">/ Thiana</span></h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic truncate">"Stay sharp! The stack is rising."</p>
+</div>
+</div>
+<!-- Contextual VS Ladder / Opponent Load Progress -->
+<div class="pt-space-xs border-t border-outline-variant flex flex-col gap-1">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="text-on-surface-variant">CPU PRESSURE</span>
+<span class="text-primary tabular-nums">68%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary-container w-[68%]"></div>
+</div>
+</div>
+</section>
+<!-- 2x2 Tabular Telemetry Readout Grid -->
+<section class="grid grid-cols-2 gap-space-sm">
+<!-- Score -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm recessed-well flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SCORE</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface tabular-nums mt-1">048,920</span>
+</div>
+<!-- High Score -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm recessed-well flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">HIGH SCORE</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary tabular-nums mt-1">092,400</span>
+</div>
+<!-- Time -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm recessed-well flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">TIME</span>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums mt-1">02:14.8</span>
+</div>
+<!-- Speed / Max Chain -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm recessed-well flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SPEED / CHAIN</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-lg text-label-lg text-secondary tabular-nums" id="speed-display">LV 07 · 6x</span>
+<div class="flex items-center gap-0.5">
+<button class="w-5 h-5 flex items-center justify-center bg-surface-container-high border border-outline-variant rounded text-on-surface hover:bg-surface-bright active:scale-95 text-label-sm font-label-sm" onclick="adjustSpeed(-1)">-</button>
+<button class="w-5 h-5 flex items-center justify-center bg-surface-container-high border border-outline-variant rounded text-on-surface hover:bg-surface-bright active:scale-95 text-label-sm font-label-sm" onclick="adjustSpeed(1)">+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Hardware Telemetry Status -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-sm flex items-center justify-between mt-auto">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SYNC: 60.00 FPS</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PVM-20M4U</span>
+</section>
+</aside>
+<!-- CENTER DUAL-BOARD STAGE (flex-1) -->
+<section class="flex-1 flex items-center justify-center gap-space-lg min-w-0 h-full overflow-hidden">
+<!-- 1P PVM CRT MONITOR BEZEL -->
+<div class="h-full max-h-[620px] aspect-[6/13] bg-surface-container border border-outline-variant rounded-xl p-space-sm flex flex-col shadow-none">
+<!-- Integrated Top Strip -->
+<div class="flex items-center justify-between pb-space-xs mb-space-xs border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 bg-primary-container text-on-primary rounded text-label-sm font-label-sm font-bold">1P LIP</span>
+<span class="px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant text-primary rounded text-label-sm font-label-sm">ACTIVE</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 bg-surface-container-high border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-bright active:scale-95" onclick="raiseStack()" title="Raise Stack">UP</button>
+<button class="px-1.5 py-0.5 bg-surface-container-high border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-bright active:scale-95" title="Pause">II</button>
+</div>
+</div>
+<!-- Rise Progress Bar -->
+<div class="w-full h-1 bg-surface-container-lowest rounded overflow-hidden mb-space-xs shrink-0">
+<div class="h-full bg-primary-container w-[42%]"></div>
+</div>
+<!-- 6x12 Playfield Well -->
+<div class="relative flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg recessed-well overflow-hidden p-1">
+<div class="grid grid-cols-6 grid-rows-12 gap-0.5 w-full h-full" id="board-1p">
+<!-- Populated by JS -->
+</div>
+<div class="crt-overlay crt-scanlines absolute inset-0"></div>
+</div>
+</div>
+<!-- 2P OPPONENT PVM CRT MONITOR BEZEL -->
+<div class="h-full max-h-[620px] aspect-[6/13] bg-surface-container border border-outline-variant rounded-xl p-space-sm flex flex-col shadow-none">
+<!-- Integrated Top Strip -->
+<div class="flex items-center justify-between pb-space-xs mb-space-xs border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 bg-surface-container-high border border-outline-variant text-on-surface rounded text-label-sm font-label-sm font-bold">2P OPPONENT</span>
+<span class="px-1.5 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-label-sm">PRESSURE</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-label-sm font-label-sm text-error tabular-nums">+2 GARBAGE</span>
+</div>
+</div>
+<!-- Rise Progress Bar -->
+<div class="w-full h-1 bg-surface-container-lowest rounded overflow-hidden mb-space-xs shrink-0">
+<div class="h-full bg-error w-[78%]"></div>
+</div>
+<!-- 6x12 Playfield Well -->
+<div class="relative flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg recessed-well overflow-hidden p-1">
+<div class="grid grid-cols-6 grid-rows-12 gap-0.5 w-full h-full" id="board-2p">
+<!-- Populated by JS -->
+</div>
+<div class="crt-overlay crt-scanlines absolute inset-0"></div>
+</div>
+</div>
+</section>
+<!-- RIGHT ACTION & FEED RAIL (~280px) -->
+<aside class="w-full lg:w-[280px] shrink-0 flex flex-col gap-space-md overflow-hidden">
+<!-- Compact Match Control Bar -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm shrink-0">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">MATCH CONTROLS</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline" onclick="toggleTouchPad()">TOUCH PAD</button>
+</div>
+<div class="grid grid-cols-3 gap-space-xs">
+<button class="py-2 bg-primary-container text-on-primary border border-outline-variant rounded-lg font-label-sm text-label-sm font-bold hover:brightness-110 active:scale-95 transition-all" onclick="swapCursorBlocks()">SWAP</button>
+<button class="py-2 bg-surface-container-high text-on-surface border border-outline-variant rounded-lg font-label-sm text-label-sm hover:bg-surface-bright active:scale-95 transition-all" onclick="raiseStack()">RAISE</button>
+<button class="py-2 bg-surface-container-high text-on-surface border border-outline-variant rounded-lg font-label-sm text-label-sm hover:bg-surface-bright active:scale-95 transition-all" onclick="dropGarbage()">GARBAGE</button>
+</div>
+<!-- Collapsible Touch Pad -->
+<div class="hidden pt-space-xs border-t border-outline-variant grid grid-cols-3 gap-1" id="touch-pad">
+<div></div>
+<button class="py-1.5 bg-surface-container-lowest border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-container-high" onclick="moveCursor(0, -1)">▲</button>
+<div></div>
+<button class="py-1.5 bg-surface-container-lowest border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-container-high" onclick="moveCursor(-1, 0)">◀</button>
+<button class="py-1.5 bg-surface-container-lowest border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-container-high" onclick="moveCursor(0, 1)">▼</button>
+<button class="py-1.5 bg-surface-container-lowest border border-outline-variant rounded text-label-sm font-label-sm text-on-surface hover:bg-surface-container-high" onclick="moveCursor(1, 0)">▶</button>
+</div>
+</section>
+<!-- Scrollable Live Chain/Combo Activity Log -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-xs flex-1 min-h-0">
+<div class="flex items-center justify-between shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">COMBAT LOG</span>
+<span class="font-label-sm text-label-sm text-secondary">LIVE</span>
+</div>
+<div class="flex-1 overflow-y-auto flex flex-col gap-1 pr-1 font-label-sm text-label-sm" id="combat-log">
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant tabular-nums">02:11</span>
+<span class="text-primary font-bold">[1P] 4x CHAIN +2 GARBAGE</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant tabular-nums">02:08</span>
+<span class="text-error">[CPU] 5-COMBO CLEAR</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant tabular-nums">02:01</span>
+<span class="text-on-surface">[1P] 3x CHAIN +1 GARBAGE</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant tabular-nums">01:54</span>
+<span class="text-on-surface-variant">[CPU] GARBAGE LANDED</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant tabular-nums">01:47</span>
+<span class="text-primary">[1P] 2x CHAIN +1 GARBAGE</span>
+</div>
+</div>
+</section>
+<!-- Compact 6-Panel Swatch Legend Grid -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-xs shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">PANEL LEGEND</span>
+<div class="grid grid-cols-3 gap-space-xs">
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-error font-bold text-xs">♥</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30PT</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-primary font-bold text-xs">★</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30PT</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-secondary font-bold text-xs">●</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30PT</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-tertiary font-bold text-xs">▲</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30PT</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-primary-fixed font-bold text-xs">◆</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">40PT</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-1.5 py-1">
+<span class="text-on-surface font-bold text-xs">!</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">50PT</span>
+</div>
+</div>
+</section>
+</aside>
+</main>
+<script>
+    // Panel types: 0 = empty, 1 = heart, 2 = star, 3 = circle, 4 = triangle, 5 = diamond, 6 = exclamation, 7 = garbage
+    const PANELS = {
+      0: { symbol: '', cls: 'bg-transparent border-transparent' },
+      1: { symbol: '♥', cls: 'bg-error-container/80 border-error/50 text-error' },
+      2: { symbol: '★', cls: 'bg-primary-container/25 border-primary/50 text-primary' },
+      3: { symbol: '●', cls: 'bg-secondary-container/25 border-secondary/50 text-secondary' },
+      4: { symbol: '▲', cls: 'bg-tertiary-container/25 border-tertiary/50 text-tertiary' },
+      5: { symbol: '◆', cls: 'bg-surface-container-high border-primary-fixed/40 text-primary-fixed' },
+      6: { symbol: '!', cls: 'bg-surface-bright border-outline text-on-surface' },
+      7: { symbol: '▓', cls: 'bg-surface-container-high border-outline-variant text-on-surface-variant' }
+    };
+
+    // 6x12 initial boards
+    const board1P = [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,2,0,0,0],
+      [0,1,4,3,0,0],
+      [2,3,1,5,4,0],
+      [4,2,5,1,3,2],
+      [1,5,3,2,6,4],
+      [3,4,2,6,1,5],
+      [5,1,6,4,2,3]
+    ];
+
+    const board2P = [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [7,7,7,7,7,7],
+      [0,0,0,0,0,0],
+      [0,0,3,0,0,0],
+      [0,2,1,4,0,0],
+      [1,4,2,3,5,0],
+      [3,1,5,2,4,1],
+      [2,5,3,6,1,3],
+      [4,3,1,2,6,5],
+      [5,2,4,1,3,2],
+      [1,6,2,5,4,6]
+    ];
+
+    let cursor = { x: 2, y: 8 };
+    let speedLevel = 7;
+
+    function renderBoard(elId, grid, is1P) {
+      const container = document.getElementById(elId);
+      container.innerHTML = '';
+      for (let r = 0; r < 12; r++) {
+        for (let c = 0; c < 6; c++) {
+          const val = grid[r][c];
+          const p = PANELS[val];
+          const cell = document.createElement('div');
+          const isCursor = is1P && r === cursor.y && (c === cursor.x || c === cursor.x + 1);
+          cell.className = `flex items-center justify-center rounded-sm border text-xs font-bold select-none transition-transform duration-75 ${p.cls} ${isCursor ? 'ring-2 ring-primary z-10 scale-105' : ''}`;
+          cell.textContent = p.symbol;
+          if (is1P) {
+            cell.onclick = () => {
+              cursor.x = Math.min(c, 4);
+              cursor.y = r;
+              renderBoard('board-1p', board1P, true);
+            };
+          }
+          container.appendChild(cell);
+        }
+      }
+    }
+
+    function swapCursorBlocks() {
+      const row = board1P[cursor.y];
+      const temp = row[cursor.x];
+      row[cursor.x] = row[cursor.x + 1];
+      row[cursor.x + 1] = temp;
+      renderBoard('board-1p', board1P, true);
+    }
+
+    function moveCursor(dx, dy) {
+      cursor.x = Math.max(0, Math.min(4, cursor.x + dx));
+      cursor.y = Math.max(0, Math.min(11, cursor.y + dy));
+      renderBoard('board-1p', board1P, true);
+    }
+
+    function raiseStack() {
+      board1P.shift();
+      const newRow = Array.from({ length: 6 }, () => Math.floor(Math.random() * 6) + 1);
+      board1P.push(newRow);
+      cursor.y = Math.max(0, cursor.y - 1);
+      renderBoard('board-1p', board1P, true);
+    }
+
+    function dropGarbage() {
+      const log = document.getElementById('combat-log');
+      const entry = document.createElement('div');
+      entry.className = 'flex items-center justify-between py-1 border-b border-outline-variant';
+      entry.innerHTML = `<span class="text-on-surface-variant tabular-nums">02:15</span><span class="text-primary font-bold">[1P] SENT +1 GARBAGE</span>`;
+      log.prepend(entry);
+    }
+
+    function adjustSpeed(delta) {
+      speedLevel = Math.max(1, Math.min(99, speedLevel + delta));
+      document.getElementById('speed-display').textContent = `LV ${String(speedLevel).padStart(2, '0')} · 6x`;
+    }
+
+    function toggleTouchPad() {
+      document.getElementById('touch-pad').classList.toggle('hidden');
+    }
+
+    function toggleCRT() {
+      document.querySelectorAll('.crt-overlay').forEach(el => el.classList.toggle('hidden'));
+    }
+
+    function switchGame(game) {
+      const pdp = document.getElementById('game-pdp');
+      const piki = document.getElementById('game-piki');
+      if (game === 'pdp') {
+        pdp.className = 'px-space-sm py-1 rounded text-label-sm font-label-sm bg-primary-container text-on-primary font-bold transition-all duration-150 active:scale-95';
+        piki.className = 'px-space-sm py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150 active:scale-95';
+      } else {
+        piki.className = 'px-space-sm py-1 rounded text-label-sm font-label-sm bg-primary-container text-on-primary font-bold transition-all duration-150 active:scale-95';
+        pdp.className = 'px-space-sm py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150 active:scale-95';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') moveCursor(-1, 0);
+      else if (e.key === 'ArrowRight') moveCursor(1, 0);
+      else if (e.key === 'ArrowUp') moveCursor(0, -1);
+      else if (e.key === 'ArrowDown') moveCursor(0, 1);
+      else if (e.key === ' ') { e.preventDefault(); swapCursorBlocks(); }
+    });
+
+    renderBoard('board-1p', board1P, true);
+    renderBoard('board-2p', board2P, false);
+  </script>
+</body></html>

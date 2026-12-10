@@ -10,3 +10,4 @@ shots/
 *.fig
 *.smc
 *.zip
+.stitch/designs/*.png

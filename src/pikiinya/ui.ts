@@ -319,327 +319,345 @@ export class PikiinyaController {
 
   private buildDOM(): void {
     this.root.innerHTML = `
-      <!-- Top Bar -->
-      <header class="w-full max-w-7xl flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl piki-card mb-2">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-500 to-blue-700 flex items-center justify-center border-2 border-yellow-300 shadow-lg float-anim">
-            <span class="text-xl">🐧</span>
+      <!-- Top Console Bar -->
+      <header class="arcade-shell flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#12151b] border border-[#262b36]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#0b0d10] flex items-center justify-center border border-[#374051] shrink-0">
+            <span class="text-base">🐧</span>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="pixel-font text-sm sm:text-base text-yellow-300 drop-shadow">PIKIINYA!</h1>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-600 border border-cyan-200 text-white font-bold">SNES 1997</span>
+              <h1 class="text-sm font-bold tracking-tight text-slate-100">PIKIINYA!</h1>
+              <span class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#0b0d10] border border-[#262b36] text-cyan-300 font-semibold">1997</span>
             </div>
-            <p class="text-xs text-sky-200 hidden sm:block">Crea-Tech / ASCII • Ice Row Thaw &amp; 6-Penguin Action Puzzle</p>
+            <p class="text-[11px] text-slate-400 hidden xl:block">Crea-Tech / ASCII Ice Row Thaw &amp; 6-Penguin Puzzle</p>
           </div>
         </div>
 
         <!-- All Original Game Modes -->
         <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Pikiinya Game Modes">
-          <button type="button" data-piki-mode="story" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">⚔️ Andes VS</button>
-          <button type="button" data-piki-mode="vs2p" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">👥 2P VS</button>
-          <button type="button" data-piki-mode="online" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">🌐 Online</button>
-          <button type="button" data-piki-mode="stageclear" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">🔓 Stage Clear</button>
-          <button type="button" data-piki-mode="endless" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">♾️ Endless</button>
-          <button type="button" data-piki-mode="endurance" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">🏃 Endurance</button>
-          <button type="button" data-piki-mode="timeattack" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">⏱️ 2-Min</button>
-          <button type="button" data-piki-mode="puzzle" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">🧩 Puzzle/Maker</button>
-          <button type="button" data-piki-mode="tutorial" class="piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold">🎓 Lecture</button>
+          <button type="button" data-piki-mode="story" class="piki-mode-btn snes-btn mode-pill">Andes VS</button>
+          <button type="button" data-piki-mode="vs2p" class="piki-mode-btn snes-btn mode-pill">2P VS</button>
+          <button type="button" data-piki-mode="online" class="piki-mode-btn snes-btn mode-pill">🌐 Online</button>
+          <button type="button" data-piki-mode="stageclear" class="piki-mode-btn snes-btn mode-pill">Stage Clear</button>
+          <button type="button" data-piki-mode="endless" class="piki-mode-btn snes-btn mode-pill">Endless</button>
+          <button type="button" data-piki-mode="endurance" class="piki-mode-btn snes-btn mode-pill">Endurance</button>
+          <button type="button" data-piki-mode="timeattack" class="piki-mode-btn snes-btn mode-pill">2-Min</button>
+          <button type="button" data-piki-mode="puzzle" class="piki-mode-btn snes-btn mode-pill">Puzzle/Maker</button>
+          <button type="button" data-piki-mode="tutorial" class="piki-mode-btn snes-btn mode-pill">Lecture</button>
         </div>
 
-        <!-- Utility Buttons -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="piki-btn-setup" title="Pályaszélesség &amp; Játék Setup" class="snes-btn px-2.5 h-9 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white border border-yellow-300 text-xs font-bold">🛠️ SETUP</button>
-          <button type="button" id="piki-btn-rom" title="Boot Original Pikiinya! SNES ROM" class="snes-btn px-2.5 h-9 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-300 text-xs font-bold">💾 ROM</button>
-          <button type="button" id="piki-btn-settings" title="Keyboard & Gamepad Settings" class="snes-btn px-2.5 h-9 rounded-xl bg-fuchsia-700 hover:bg-fuchsia-600 text-white border border-fuchsia-300 text-xs font-bold">⚙️ KEYS</button>
-          <button type="button" id="piki-btn-ost" title="Original SNES OST Jukebox &amp; Downloads" class="snes-btn px-2.5 h-9 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-300 text-xs font-bold">🎧 OST</button>
-          <button type="button" id="piki-btn-bgm" title="Toggle Music" class="snes-btn px-2 h-9 rounded-xl bg-sky-800 hover:bg-sky-700 text-yellow-300 border border-sky-400 text-xs font-bold">🎵</button>
-          <button type="button" id="piki-btn-sfx" title="Toggle SFX" class="snes-btn px-2 h-9 rounded-xl bg-sky-800 hover:bg-sky-700 text-cyan-200 border border-sky-400 text-xs font-bold">🔊</button>
-          <button type="button" id="piki-btn-crt" title="Toggle CRT" class="snes-btn px-2 h-9 rounded-xl bg-sky-800 hover:bg-sky-700 text-pink-200 border border-sky-400 text-xs font-bold">📺</button>
-          <button type="button" id="piki-btn-help" title="How to Play Pikiinya!" class="snes-btn px-2.5 h-9 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-300 text-xs font-bold">❓ HELP</button>
+        <!-- Utility Icon Dock -->
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" id="piki-btn-setup" title="Board Width &amp; Game Setup" class="snes-btn util-btn text-cyan-300 border-cyan-500/40">🛠️ SETUP</button>
+          <button type="button" id="piki-btn-ost" title="Original SNES OST Jukebox &amp; Downloads" class="snes-btn util-btn text-amber-300">🎧 <span class="hidden sm:inline">OST</span></button>
+          <button type="button" id="piki-btn-bgm" title="Toggle Music" class="snes-btn util-btn text-slate-200">🎵</button>
+          <button type="button" id="piki-btn-sfx" title="Toggle SFX" class="snes-btn util-btn text-slate-200">🔊</button>
+          <button type="button" id="piki-btn-crt" title="Toggle CRT" class="snes-btn util-btn text-slate-200">📺</button>
+          <button type="button" id="piki-btn-settings" title="Keyboard &amp; Gamepad Settings" class="snes-btn util-btn">⚙️ <span class="hidden sm:inline">KEYS</span></button>
+          <button type="button" id="piki-btn-rom" title="Boot Original Pikiinya! SNES ROM" class="snes-btn util-btn">💾 <span class="hidden sm:inline">ROM</span></button>
+          <button type="button" id="piki-btn-help" title="How to Play Pikiinya!" class="snes-btn util-btn">? <span class="hidden sm:inline">HELP</span></button>
         </div>
       </header>
 
       <!-- Endurance Race Track Strip (visible in Endurance mode) -->
-      <section id="piki-race-strip" class="hidden w-full max-w-7xl piki-card rounded-2xl p-2 mb-2">
+      <section id="piki-race-strip" class="hidden arcade-shell piki-card rounded-xl p-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1 text-xs">
-          <span class="font-bold text-cyan-200">🏃 ANDES ENDURANCE RACE • Clear Ice &amp; Pikiinyas to Sprint Faster!</span>
-          <div class="flex items-center gap-3 pixel-font text-[10px]">
-            <span class="text-yellow-300" id="piki-race-lap">LAP 1</span>
+          <span class="mono-ui text-[11px] font-bold text-cyan-300 uppercase">🏃 Andes Endurance Race • Clear Ice &amp; Pikiinyas to Sprint Faster</span>
+          <div class="flex items-center gap-3 telemetry-num text-[11px] font-bold">
+            <span class="text-amber-300" id="piki-race-lap">LAP 1</span>
             <span class="text-emerald-300" id="piki-race-speed">18 km/h</span>
-            <span class="text-sky-200" id="piki-race-dist">0 m</span>
+            <span class="text-slate-200" id="piki-race-dist">0 m</span>
           </div>
         </div>
-        <canvas id="piki-race-canvas" width="900" height="68" class="w-full h-16 rounded-xl border border-sky-400/50 block"></canvas>
+        <canvas id="piki-race-canvas" width="900" height="68" class="w-full h-16 rounded-lg border border-[#262b36] block bg-[#0b0d10]"></canvas>
       </section>
 
-      <!-- Main Layout -->
-      <main id="piki-arena-main" class="w-full max-w-7xl flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-3 my-auto">
+      <!-- Three-Zone Arcade Cockpit -->
+      <main id="piki-arena-main" class="arcade-cockpit flex-1 my-auto">
 
-        <!-- Left Sidebar -->
-        <aside class="w-full lg:w-60 xl:w-64 flex flex-col gap-2.5 order-2 lg:order-1 shrink">
-          <!-- Opponent / Stage Card -->
-          <div class="piki-card rounded-2xl p-3 space-y-2.5">
+        <!-- Left Telemetry Rail -->
+        <aside class="w-full flex flex-col gap-3 order-2 lg:order-1">
+          <!-- Opponent / Stage Identity Card -->
+          <div class="piki-card rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-1">
+              <span id="piki-stage-badge" class="mono-ui text-[10px] px-2 py-0.5 rounded bg-[#0b0d10] text-cyan-300 border border-[#262b36] font-bold truncate">STAGE 1</span>
+              <span id="piki-danger-pill" class="hidden mono-ui text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/50 animate-pulse font-bold">DANGER!</span>
+            </div>
+
             <div class="flex items-center gap-3">
-              <div id="piki-char-avatar" class="w-12 h-12 rounded-xl bg-gradient-to-b from-sky-400 to-blue-700 border-2 border-yellow-300 flex items-center justify-center text-2xl shrink-0">🦊</div>
+              <div id="piki-char-avatar" class="w-12 h-12 rounded-lg recessed-well flex items-center justify-center text-2xl shrink-0">🦊</div>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span id="piki-stage-badge" class="text-[10px] px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 font-bold truncate">STAGE 1</span>
-                  <span id="piki-danger-pill" class="hidden text-[10px] pixel-font text-rose-400 animate-pulse">DANGER!</span>
-                </div>
-                <h2 id="piki-char-name" class="font-bold text-sm sm:text-base text-sky-100 truncate mt-0.5">Bongo the Bumbler</h2>
-                <p id="piki-char-quote" class="text-[11px] text-sky-300 italic truncate">"Little birdies, hop into my net!"</p>
+                <h2 id="piki-char-name" class="font-bold text-sm sm:text-base text-slate-100 truncate">Bongo the Bumbler</h2>
+                <p id="piki-char-quote" class="text-[11px] text-slate-400 italic truncate mt-0.5">"Little birdies, hop into my net!"</p>
               </div>
             </div>
 
             <!-- Story Rival Selector -->
-            <div id="piki-story-box" class="bg-slate-950/70 rounded-xl p-2 border border-sky-500/40 space-y-1.5">
+            <div id="piki-story-box" class="bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-2">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-sky-200 font-bold">🏆 Story Streak:</span>
-                <span id="piki-story-streak" class="pixel-font text-[10px] text-amber-300">0 WINS (BEST: 0)</span>
+                <span class="mono-ui text-[10px] text-slate-400 uppercase">Story Streak</span>
+                <span id="piki-story-streak" class="telemetry-num text-[11px] text-amber-300 font-bold">0 WINS (BEST: 0)</span>
               </div>
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] text-sky-300">Rival:</span>
+                <span class="mono-ui text-[10px] text-slate-400 uppercase">Rival</span>
                 <div class="flex items-center gap-1">
-                  <button type="button" id="piki-prev-rival" class="snes-btn px-2 py-0.5 rounded bg-sky-800 text-xs font-bold text-white border border-sky-400">◀</button>
-                  <span id="piki-rival-tier" class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-800 text-yellow-200 min-w-[78px] text-center">STAGE 1</span>
-                  <button type="button" id="piki-next-rival" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 text-xs font-bold text-white border border-emerald-400">▶</button>
+                  <button type="button" id="piki-prev-rival" class="snes-btn w-6 h-6 rounded bg-[#181c24] hover:bg-[#222733] text-xs font-bold text-slate-200 border border-[#262b36]">◀</button>
+                  <span id="piki-rival-tier" class="mono-ui text-[10px] font-bold px-2 py-0.5 rounded bg-[#181c24] text-cyan-300 border border-[#374051] min-w-[78px] text-center">STAGE 1</span>
+                  <button type="button" id="piki-next-rival" class="snes-btn w-6 h-6 rounded bg-[#181c24] hover:bg-[#222733] text-xs font-bold text-slate-200 border border-[#262b36]">▶</button>
                 </div>
               </div>
             </div>
 
-            <!-- 2P Score Box -->
-            <div id="piki-2p-box" class="hidden bg-slate-950/70 rounded-xl p-2 border border-cyan-500/50 space-y-1">
+            <!-- 2P / Online Score Box -->
+            <div id="piki-2p-box" class="hidden bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-1">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-cyan-200 font-bold">👥 2P Match Score:</span>
-                <span id="piki-2p-tally" class="pixel-font text-[10px] text-yellow-300">1P 0 - 0 2P</span>
+                <span class="mono-ui text-[10px] text-cyan-300 uppercase">Match Score</span>
+                <span id="piki-2p-tally" class="telemetry-num text-[11px] text-amber-300 font-bold">1P 0 - 0 2P</span>
               </div>
-              <p class="text-[10px] text-sky-300">2P Keys (IJKL / Enter / R-Shift) or 2nd Gamepad active!</p>
+              <p class="text-[11px] text-slate-400">2P Keys (IJKL / Enter / R-Shift) or 2nd Gamepad active.</p>
             </div>
 
             <!-- Stage Clear Selector (Omote / Ura) -->
-            <div id="piki-stageclear-box" class="hidden bg-slate-950/70 rounded-xl p-2 border border-emerald-500/40 space-y-1.5">
+            <div id="piki-stageclear-box" class="hidden bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-emerald-200 font-bold">🎯 Cages Left:</span>
-                <span id="piki-cages-left" class="pixel-font text-xs text-yellow-300">0</span>
+                <span class="mono-ui text-[10px] text-emerald-300 uppercase">Cages Left</span>
+                <span id="piki-cages-left" class="telemetry-num text-xs font-bold text-amber-300">0</span>
               </div>
               <div class="flex items-center justify-between gap-1">
-                <button type="button" id="piki-prev-stage" class="snes-btn px-2 py-0.5 rounded bg-sky-800 text-xs font-bold text-white border border-sky-400">◀ Stage</button>
-                <span id="piki-stageclear-label" class="text-[10px] font-bold text-cyan-200">OMOTE 1/8</span>
-                <button type="button" id="piki-next-stage" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 text-xs font-bold text-white border border-emerald-400">Stage ▶</button>
+                <button type="button" id="piki-prev-stage" class="snes-btn px-2 py-0.5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">◀ Stage</button>
+                <span id="piki-stageclear-label" class="mono-ui text-[10px] font-bold text-cyan-300">OMOTE 1/8</span>
+                <button type="button" id="piki-next-stage" class="snes-btn px-2 py-0.5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">Stage ▶</button>
               </div>
-              <div id="piki-ura-badge" class="text-[10px] text-amber-300 text-center font-semibold"></div>
+              <div id="piki-ura-badge" class="text-[10px] text-amber-300/90 text-center font-medium"></div>
             </div>
 
             <!-- Puzzle & Stage Tsukuru Maker Box -->
-            <div id="piki-puzzle-box" class="hidden bg-slate-950/75 rounded-xl p-2.5 border border-amber-400/50 space-y-2">
+            <div id="piki-puzzle-box" class="hidden bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-2">
               <div class="flex gap-1">
-                <button type="button" id="piki-tab-solve-puz" class="flex-1 snes-btn py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold border border-amber-300">🧩 Puzzles</button>
-                <button type="button" id="piki-tab-maker" class="flex-1 snes-btn py-1 rounded-lg bg-slate-800 text-sky-200 text-[10px] font-bold border border-sky-500">✏️ Tsukuru Maker</button>
+                <button type="button" id="piki-tab-solve-puz" class="flex-1 snes-btn py-1 rounded-md bg-cyan-500 text-[#031d2b] text-[10px] font-bold border border-cyan-300">🧩 Puzzles</button>
+                <button type="button" id="piki-tab-maker" class="flex-1 snes-btn py-1 rounded-md bg-[#181c24] text-slate-300 text-[10px] font-bold border border-[#262b36]">✏️ Tsukuru Maker</button>
               </div>
 
               <div id="piki-puzzle-solve-controls" class="space-y-1.5">
-                <p id="piki-puzzle-hint" class="text-[11px] text-amber-100 leading-snug"></p>
+                <p id="piki-puzzle-hint" class="text-[11px] text-slate-300 leading-snug"></p>
                 <div class="flex items-center justify-between gap-1 text-xs">
-                  <button type="button" id="piki-puz-undo" class="snes-btn px-2 py-1 rounded bg-amber-700 text-white text-[11px] font-bold border border-amber-300">↩ Undo</button>
-                  <button type="button" id="piki-puz-prev" class="snes-btn px-2 py-1 rounded bg-sky-800 text-white text-[11px] font-bold border border-sky-400">◀</button>
-                  <span id="piki-puz-num" class="pixel-font text-[10px] text-yellow-300">1/8</span>
-                  <button type="button" id="piki-puz-next" class="snes-btn px-2 py-1 rounded bg-emerald-700 text-white text-[11px] font-bold border border-emerald-400">▶</button>
+                  <button type="button" id="piki-puz-undo" class="snes-btn px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-amber-300 text-[11px] font-bold border border-[#262b36]">↩ Undo</button>
+                  <button type="button" id="piki-puz-prev" class="snes-btn px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-slate-200 text-[11px] font-bold border border-[#262b36]">◀</button>
+                  <span id="piki-puz-num" class="telemetry-num text-[11px] font-bold text-amber-300">1/8</span>
+                  <button type="button" id="piki-puz-next" class="snes-btn px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-slate-200 text-[11px] font-bold border border-[#262b36]">▶</button>
                 </div>
               </div>
 
               <div id="piki-tsukuru-controls" class="hidden space-y-2">
-                <div class="text-[10px] text-cyan-200 font-bold">Paint cells onto the board, then Play!</div>
+                <div class="text-[10px] text-cyan-300 font-semibold">Paint cells onto the board, then Play:</div>
                 <div class="grid grid-cols-5 gap-1">
-                  <button type="button" data-brush="1" class="piki-brush-btn snes-btn py-1 rounded bg-sky-700 text-[10px] font-bold text-white border border-sky-300" title="Ice">🧊</button>
-                  <button type="button" data-brush="2" class="piki-brush-btn snes-btn py-1 rounded bg-blue-800 text-[10px] font-bold text-white border border-blue-400" title="Awake Pikiinya">🐧</button>
-                  <button type="button" data-brush="3" class="piki-brush-btn snes-btn py-1 rounded bg-cyan-800 text-[10px] font-bold text-white border border-cyan-400" title="Frozen Pikiinya">🥶</button>
-                  <button type="button" data-brush="4" class="piki-brush-btn snes-btn py-1 rounded bg-rose-800 text-[10px] font-bold text-white border border-rose-400" title="Cage Target">🧱</button>
-                  <button type="button" data-brush="0" class="piki-brush-btn snes-btn py-1 rounded bg-slate-800 text-[10px] font-bold text-white border border-slate-400" title="Eraser">⬜</button>
+                  <button type="button" data-brush="1" class="piki-brush-btn snes-btn py-1 rounded bg-[#181c24] text-[10px] font-bold text-white border border-[#262b36]" title="Ice">🧊</button>
+                  <button type="button" data-brush="2" class="piki-brush-btn snes-btn py-1 rounded bg-[#181c24] text-[10px] font-bold text-white border border-[#262b36]" title="Awake Pikiinya">🐧</button>
+                  <button type="button" data-brush="3" class="piki-brush-btn snes-btn py-1 rounded bg-[#181c24] text-[10px] font-bold text-white border border-[#262b36]" title="Frozen Pikiinya">🥶</button>
+                  <button type="button" data-brush="4" class="piki-brush-btn snes-btn py-1 rounded bg-[#181c24] text-[10px] font-bold text-white border border-[#262b36]" title="Cage Target">🧱</button>
+                  <button type="button" data-brush="0" class="piki-brush-btn snes-btn py-1 rounded bg-[#181c24] text-[10px] font-bold text-white border border-[#262b36]" title="Eraser">⬜</button>
                 </div>
                 <div class="flex items-center justify-between gap-1 text-[10px]">
-                  <button type="button" id="piki-maker-slot-0" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-sky-800 border border-sky-400 font-bold">Slot 1</button>
-                  <button type="button" id="piki-maker-slot-1" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-slate-800 border border-slate-500 font-bold">Slot 2</button>
-                  <button type="button" id="piki-maker-slot-2" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-slate-800 border border-slate-500 font-bold">Slot 3</button>
+                  <button type="button" id="piki-maker-slot-0" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-cyan-500 border border-cyan-300 font-bold text-[#031d2b]">Slot 1</button>
+                  <button type="button" id="piki-maker-slot-1" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-[#181c24] border border-[#262b36] font-bold text-slate-300">Slot 2</button>
+                  <button type="button" id="piki-maker-slot-2" class="piki-slot-btn snes-btn flex-1 py-1 rounded bg-[#181c24] border border-[#262b36] font-bold text-slate-300">Slot 3</button>
                 </div>
                 <div class="flex gap-1">
-                  <button type="button" id="piki-maker-clear" class="snes-btn px-2 py-1 rounded bg-rose-700 text-white text-[10px] font-bold border border-rose-300">🗑 Clear</button>
-                  <button type="button" id="piki-maker-save" class="snes-btn px-2 py-1 rounded bg-indigo-700 text-white text-[10px] font-bold border border-indigo-300">💾 Save</button>
-                  <button type="button" id="piki-maker-play" class="snes-btn flex-1 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold border border-emerald-300">▶ Test Play</button>
+                  <button type="button" id="piki-maker-clear" class="snes-btn px-2 py-1 rounded bg-rose-950 text-rose-200 text-[10px] font-bold border border-rose-500/40">🗑 Clear</button>
+                  <button type="button" id="piki-maker-save" class="snes-btn px-2 py-1 rounded bg-[#181c24] text-slate-200 text-[10px] font-bold border border-[#262b36]">💾 Save</button>
+                  <button type="button" id="piki-maker-play" class="snes-btn flex-1 py-1 rounded bg-cyan-500 text-[#031d2b] text-[10px] font-bold border border-cyan-300">▶ Test Play</button>
                 </div>
               </div>
             </div>
 
             <!-- Tutorial Lecture Box -->
-            <div id="piki-tutorial-box" class="hidden bg-slate-950/75 rounded-xl p-2.5 border border-cyan-400/50 space-y-2">
-              <div id="piki-tut-instruction" class="text-[11px] text-sky-100 leading-snug"></div>
-              <div id="piki-tut-goal" class="text-[10px] font-bold text-yellow-300 bg-sky-900/60 px-2 py-1 rounded"></div>
+            <div id="piki-tutorial-box" class="hidden bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] space-y-2">
+              <div id="piki-tut-instruction" class="text-[11px] text-slate-200 leading-snug"></div>
+              <div id="piki-tut-goal" class="text-[10px] font-bold text-amber-300 bg-[#181c24] px-2 py-1 rounded border border-[#262b36]"></div>
               <div class="flex items-center justify-between gap-1">
-                <button type="button" id="piki-tut-prev" class="snes-btn px-2 py-1 rounded bg-sky-800 text-[11px] font-bold text-white border border-sky-400">◀ Prev</button>
-                <span id="piki-tut-num" class="pixel-font text-[10px] text-cyan-200">1/4</span>
-                <button type="button" id="piki-tut-next" class="snes-btn px-2 py-1 rounded bg-emerald-700 text-[11px] font-bold text-white border border-emerald-400">Next ▶</button>
+                <button type="button" id="piki-tut-prev" class="snes-btn px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">◀ Prev</button>
+                <span id="piki-tut-num" class="telemetry-num text-[11px] font-bold text-cyan-300">1/4</span>
+                <button type="button" id="piki-tut-next" class="snes-btn px-2 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">Next ▶</button>
               </div>
             </div>
           </div>
 
-          <!-- Scoreboard & Speed -->
-          <div class="piki-card rounded-2xl p-3 grid grid-cols-2 lg:grid-cols-1 gap-2">
-            <div class="bg-slate-950/65 rounded-xl p-2 border border-sky-600/40 flex items-center justify-between">
-              <span class="text-xs text-sky-300 font-semibold uppercase">Score</span>
-              <span id="piki-hud-score" class="pixel-font text-xs sm:text-sm text-yellow-300">000000</span>
+          <!-- 2x2 Tabular Telemetry Grid -->
+          <div class="piki-card rounded-xl p-3 grid grid-cols-2 gap-2">
+            <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+              <span class="mono-ui text-[10px] text-slate-400 uppercase">Score</span>
+              <span id="piki-hud-score" class="telemetry-num text-base font-bold text-slate-100 mt-1">000000</span>
             </div>
-            <div class="bg-slate-950/65 rounded-xl p-2 border border-sky-600/40 flex items-center justify-between">
-              <span class="text-xs text-sky-300 font-semibold uppercase">Best</span>
-              <span id="piki-hud-best" class="pixel-font text-xs sm:text-sm text-cyan-300">012000</span>
+            <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+              <span class="mono-ui text-[10px] text-slate-400 uppercase">Best</span>
+              <span id="piki-hud-best" class="telemetry-num text-base font-bold text-cyan-300 mt-1">012000</span>
             </div>
-            <div class="bg-slate-950/65 rounded-xl p-2 border border-sky-600/40 flex items-center justify-between">
-              <span id="piki-hud-time-label" class="text-xs text-sky-300 font-semibold uppercase">Time</span>
-              <span id="piki-hud-time" class="pixel-font text-xs text-emerald-300">00:00</span>
+            <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+              <span id="piki-hud-time-label" class="mono-ui text-[10px] text-slate-400 uppercase">Time</span>
+              <span id="piki-hud-time" class="telemetry-num text-sm font-bold text-emerald-300 mt-1">00:00</span>
             </div>
-            <div class="bg-slate-950/65 rounded-xl p-2 border border-sky-600/40 flex items-center justify-between">
-              <span class="text-xs text-sky-300 font-semibold uppercase">Speed / Chain</span>
-              <div class="flex items-center gap-1">
-                <button type="button" id="piki-spd-down" class="snes-btn px-2 py-0.5 rounded bg-sky-800 text-xs font-bold border border-sky-400">-</button>
-                <span id="piki-hud-speed" class="pixel-font text-[10px] text-white min-w-[34px] text-center">Lv.1</span>
-                <button type="button" id="piki-spd-up" class="snes-btn px-2 py-0.5 rounded bg-emerald-700 text-xs font-bold border border-emerald-400">+</button>
-                <span class="text-sky-600">|</span>
-                <span id="piki-hud-maxchain" class="pixel-font text-[10px] text-pink-300">1x</span>
+            <div class="recessed-well rounded-lg p-2.5 flex flex-col justify-between">
+              <span class="mono-ui text-[10px] text-slate-400 uppercase">Speed / Chain</span>
+              <div class="flex items-center justify-between gap-1 mt-1">
+                <div class="flex items-center gap-1">
+                  <span id="piki-hud-speed" class="telemetry-num text-xs font-bold text-slate-100">Lv.1</span>
+                  <span class="text-slate-600 text-xs">·</span>
+                  <span id="piki-hud-maxchain" class="telemetry-num text-xs font-bold text-amber-300">1x</span>
+                </div>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" id="piki-spd-down" class="snes-btn w-5 h-5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">-</button>
+                  <button type="button" id="piki-spd-up" class="snes-btn w-5 h-5 rounded bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">+</button>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="piki-btn-pause" class="snes-btn py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs border border-sky-300">⏸ PAUSE</button>
-            <button type="button" id="piki-btn-restart" class="snes-btn py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs border border-amber-300">🔄 RESTART</button>
+            <button type="button" id="piki-btn-pause" class="snes-btn py-2 rounded-lg bg-[#181c24] hover:bg-[#222733] text-slate-100 font-bold mono-ui text-[11px] border border-[#262b36]">II PAUSE</button>
+            <button type="button" id="piki-btn-restart" class="snes-btn py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#031d2b] font-bold mono-ui text-[11px] border border-cyan-300">↻ RESTART</button>
           </div>
         </aside>
 
-        <!-- Center Arena: 1P Canvas + Next + 2P/CPU Board -->
-        <section class="flex flex-row flex-nowrap items-start justify-center gap-2 sm:gap-3 order-1 lg:order-2 shrink-0 max-w-full">
+        <!-- Center Arena: 1P Canvas + Next + 2P/CPU Board Side-by-Side -->
+        <section class="flex flex-row flex-nowrap items-start justify-center gap-3 order-1 lg:order-2 min-w-0 max-w-full">
 
-          <!-- 1P Frame -->
-          <div id="piki-1p-frame" class="relative snes-frame rounded-2xl p-2 sm:p-2.5 flex flex-col items-center bg-[#091529]">
-            <div class="w-full flex items-center justify-between px-1 pb-1.5 gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="pixel-font text-[10px] text-yellow-300">1P PIKIINYA</span>
-                <button type="button" id="piki-board-dim-badge" title="Change Board Width in Setup" class="snes-btn text-[10px] px-1.5 py-0.5 rounded bg-sky-800 hover:bg-sky-700 text-cyan-200 border border-sky-400/70 font-bold">📏 ${this.configuredCols}×${PIKI_ROWS}</button>
-                <span id="piki-p1-garbage-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-rose-700 text-white font-bold border border-rose-300 animate-pulse">🧊 0</span>
+          <!-- 1P Monitor Bezel -->
+          <div id="piki-1p-frame" class="relative snes-frame rounded-xl p-2.5 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between px-0.5 pb-2 gap-2 border-b border-[#262b36] mb-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded bg-cyan-500 mono-ui text-[10px] font-bold text-[#031d2b]">1P PIKIINYA</span>
+                <button type="button" id="piki-board-dim-badge" title="Change Board Width in Setup" class="snes-btn mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#0b0d10] hover:bg-[#222733] text-slate-200 border border-[#262b36] font-bold">📏 ${this.configuredCols}×${PIKI_ROWS}</button>
+                <span id="piki-p1-garbage-badge" class="hidden mono-ui text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-bold border border-rose-500/50 animate-pulse">🧊 0</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] text-sky-300 font-bold">NEXT</span>
-                <canvas id="piki-next-canvas" width="52" height="52" class="rounded-lg border border-sky-400/70 bg-[#081529]"></canvas>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="mono-ui text-[10px] text-slate-400 font-bold">NEXT</span>
+                <canvas id="piki-next-canvas" width="52" height="52" class="rounded-md border border-[#262b36] bg-[#0b0d10]"></canvas>
               </div>
             </div>
 
-            <div class="relative rounded-xl overflow-hidden border-2 border-sky-400/70 shadow-2xl">
-              <canvas id="piki-canvas" width="${PIKI_COLS * PIKI_TILE}" height="${PIKI_ROWS * PIKI_TILE}" tabindex="0" class="block bg-[#091933] touch-none cursor-pointer" style="max-height:min(65vh,504px);max-width:43vw;width:auto;height:auto;"></canvas>
+            <div class="relative rounded-lg overflow-hidden recessed-well">
+              <canvas id="piki-canvas" width="${PIKI_COLS * PIKI_TILE}" height="${PIKI_ROWS * PIKI_TILE}" tabindex="0" class="block bg-[#0b0d10] touch-none cursor-pointer" style="max-height:min(68dvh,512px);max-width:42vw;width:auto;height:auto;"></canvas>
               <div id="piki-crt-layer" class="crt-overlay absolute inset-0"></div>
 
               <!-- Overlay -->
-              <div id="piki-overlay" class="hidden absolute inset-0 bg-[#081427]/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-20">
+              <div id="piki-overlay" class="hidden absolute inset-0 bg-[#0b0d10]/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-20">
                 <div id="piki-ov-icon" class="text-4xl mb-2">🐧</div>
-                <h2 id="piki-ov-title" class="pixel-font text-sm sm:text-base text-yellow-300 mb-2">PAUSED</h2>
-                <p id="piki-ov-sub" class="text-xs text-sky-100 mb-4 max-w-[200px] leading-relaxed"></p>
-                <div class="bg-slate-900/90 border border-sky-500/60 rounded-xl p-2.5 w-full mb-4 text-xs space-y-1">
-                  <div class="flex justify-between"><span class="text-sky-300">Score:</span><span id="piki-ov-score" class="pixel-font text-yellow-300">0</span></div>
-                  <div class="flex justify-between"><span class="text-sky-300">Max Chain:</span><span id="piki-ov-chain" class="pixel-font text-pink-300">1x</span></div>
-                  <div class="flex justify-between"><span class="text-sky-300">Rescued:</span><span id="piki-ov-rescued" class="pixel-font text-cyan-300">0</span></div>
+                <h2 id="piki-ov-title" class="mono-ui text-sm sm:text-base font-bold text-cyan-300 mb-2">PAUSED</h2>
+                <p id="piki-ov-sub" class="text-xs text-slate-300 mb-4 max-w-[200px] leading-relaxed"></p>
+                <div class="bg-[#12151b] border border-[#262b36] rounded-lg p-2.5 w-full mb-4 text-xs space-y-1">
+                  <div class="flex justify-between"><span class="text-slate-400">Score:</span><span id="piki-ov-score" class="telemetry-num font-bold text-amber-300">0</span></div>
+                  <div class="flex justify-between"><span class="text-slate-400">Max Chain:</span><span id="piki-ov-chain" class="telemetry-num font-bold text-slate-100">1x</span></div>
+                  <div class="flex justify-between"><span class="text-slate-400">Rescued:</span><span id="piki-ov-rescued" class="telemetry-num font-bold text-cyan-300">0</span></div>
                 </div>
-                <button type="button" id="piki-ov-primary" class="snes-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-xs text-white border border-cyan-200 mb-2">▶ CONTINUE</button>
-                <button type="button" id="piki-ov-secondary" class="snes-btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-200 border border-sky-500">🔄 Restart Mode</button>
+                <button type="button" id="piki-ov-primary" class="snes-btn w-full py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 font-bold text-xs text-[#031d2b] border border-cyan-300 mb-2">▶ CONTINUE</button>
+                <button type="button" id="piki-ov-secondary" class="snes-btn w-full py-2 rounded-lg bg-[#181c24] hover:bg-[#222733] text-[11px] font-bold text-slate-200 border border-[#262b36]">🔄 Restart Mode</button>
               </div>
             </div>
 
             <!-- Mobile / Touch On-Screen Controller -->
             <div class="w-full mt-2 flex items-center justify-between gap-2 sm:hidden px-1">
               <div class="flex items-center gap-1">
-                <button type="button" id="piki-touch-left" class="snes-btn w-10 h-10 rounded-xl bg-slate-800 border border-sky-400 font-bold">◀</button>
-                <button type="button" id="piki-touch-down" class="snes-btn w-10 h-10 rounded-xl bg-slate-800 border border-sky-400 font-bold">▼</button>
-                <button type="button" id="piki-touch-right" class="snes-btn w-10 h-10 rounded-xl bg-slate-800 border border-sky-400 font-bold">▶</button>
+                <button type="button" id="piki-touch-left" class="snes-btn w-10 h-10 rounded-lg bg-[#181c24] border border-[#262b36] font-bold">◀</button>
+                <button type="button" id="piki-touch-down" class="snes-btn w-10 h-10 rounded-lg bg-[#181c24] border border-[#262b36] font-bold">▼</button>
+                <button type="button" id="piki-touch-right" class="snes-btn w-10 h-10 rounded-lg bg-[#181c24] border border-[#262b36] font-bold">▶</button>
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" id="piki-touch-ccw" class="snes-btn px-2.5 h-10 rounded-xl bg-indigo-700 border border-indigo-300 text-xs font-bold">⟲</button>
-                <button type="button" id="piki-touch-cw" class="snes-btn px-2.5 h-10 rounded-xl bg-cyan-600 border border-cyan-200 text-xs font-bold">⟳</button>
-                <button type="button" id="piki-touch-drop" class="snes-btn px-2.5 h-10 rounded-xl bg-amber-600 border border-amber-200 text-xs font-bold">⬇</button>
+                <button type="button" id="piki-touch-ccw" class="snes-btn px-2.5 h-10 rounded-lg bg-[#181c24] border border-[#262b36] text-xs font-bold">⟲</button>
+                <button type="button" id="piki-touch-cw" class="snes-btn px-2.5 h-10 rounded-lg bg-cyan-500 text-[#031d2b] border border-cyan-300 text-xs font-bold">⟳</button>
+                <button type="button" id="piki-touch-drop" class="snes-btn px-2.5 h-10 rounded-lg bg-amber-500 text-[#1c1200] border border-amber-300 text-xs font-bold">⬇</button>
               </div>
             </div>
           </div>
 
-          <!-- 2P / CPU Rival Frame -->
-          <div id="piki-cpu-frame" class="relative snes-frame rounded-2xl p-2 sm:p-2.5 flex flex-col items-center bg-[#091529]">
-            <div class="w-full flex items-center justify-between px-1 pb-1.5 gap-2">
+          <!-- 2P / CPU Rival Monitor Bezel -->
+          <div id="piki-cpu-frame" class="relative snes-frame rounded-xl p-2.5 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between px-0.5 pb-2 gap-2 border-b border-[#262b36] mb-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-1">
-                  <span id="piki-cpu-avatar" class="text-base">🦊</span>
-                  <span id="piki-cpu-name" class="pixel-font text-[10px] text-rose-300 truncate">2P BONGO</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="piki-cpu-avatar" class="text-sm">🦊</span>
+                  <span id="piki-cpu-name" class="mono-ui text-[10px] font-bold text-slate-200 truncate">2P BONGO</span>
                 </div>
-                <span id="piki-p2-garbage-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-amber-700 text-white font-bold border border-amber-300">🧊 0</span>
+                <span id="piki-p2-garbage-badge" class="hidden mono-ui text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 font-bold border border-amber-500/40 mt-0.5 inline-block">🧊 0</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] text-sky-300 font-bold">NEXT</span>
-                <canvas id="piki-cpu-next-canvas" width="52" height="52" class="rounded-lg border border-sky-400/70 bg-[#081529]"></canvas>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="mono-ui text-[10px] text-slate-400 font-bold">NEXT</span>
+                <canvas id="piki-cpu-next-canvas" width="52" height="52" class="rounded-md border border-[#262b36] bg-[#0b0d10]"></canvas>
               </div>
             </div>
 
-            <div class="relative rounded-xl overflow-hidden border-2 border-rose-400/70 shadow-2xl">
-              <canvas id="piki-cpu-canvas" width="${PIKI_COLS * PIKI_TILE}" height="${PIKI_ROWS * PIKI_TILE}" class="block bg-[#091933]" style="max-height:min(65vh,504px);max-width:43vw;width:auto;height:auto;"></canvas>
+            <div class="relative rounded-lg overflow-hidden recessed-well">
+              <canvas id="piki-cpu-canvas" width="${PIKI_COLS * PIKI_TILE}" height="${PIKI_ROWS * PIKI_TILE}" class="block bg-[#0b0d10]" style="max-height:min(68dvh,512px);max-width:42vw;width:auto;height:auto;"></canvas>
             </div>
-            <div class="w-full mt-1.5 flex items-center justify-between px-1 text-[10px] text-sky-200">
-              <span id="piki-cpu-role-tag">STAGE 1 CPU</span>
-              <span id="piki-cpu-score" class="pixel-font text-yellow-300">0</span>
+            <div class="w-full mt-2 flex items-center justify-between px-0.5 text-[10px] text-slate-400">
+              <span id="piki-cpu-role-tag" class="mono-ui font-semibold">STAGE 1 CPU</span>
+              <span id="piki-cpu-score" class="telemetry-num text-xs font-bold text-amber-300">0</span>
             </div>
           </div>
         </section>
 
-        <!-- Right Sidebar: Controls & Live Log -->
-        <aside class="w-full lg:w-56 xl:w-60 flex flex-col gap-2.5 order-3 shrink">
-          <div class="piki-card rounded-2xl p-3 space-y-2 text-xs">
-            <h3 class="pixel-font text-[10px] text-yellow-300 border-b border-sky-500/40 pb-1.5">PIKIINYA! RULES</h3>
-            <ul class="space-y-1.5 text-sky-100 text-[11px] leading-snug">
-              <li>🧊 <strong>Ice Row Clear:</strong> Fill all <strong id="piki-rule-cols-label">${this.configuredCols} columns</strong> with Ice or Frozen Pikiinyas to melt the row and wake frozen penguins!</li>
-              <li>🐧 <strong>6+ Penguin Group:</strong> Link <strong>6 or more</strong> awake Pikiinyas orthogonally (any shape!) to rescue them and build chains!</li>
-              <li>🧱 <strong>Break Cages:</strong> Clearing 6+ Pikiinyas shatters adjacent gray Poacher Cages.</li>
-              <li>⭐ <strong>Miracle Bell:</strong> Every 100 pieces drops a Frozen Bell — thaw it to rescue all awake Pikiinyas!</li>
+        <!-- Right Action & Feed Rail -->
+        <aside class="arcade-rail-right w-full flex flex-col gap-3 order-3">
+          <div class="piki-card rounded-xl p-3.5 space-y-3 text-xs">
+            <h3 class="mono-ui text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-[#262b36] pb-1.5">PIKIINYA! RULES &amp; KEYS</h3>
+            <ul class="space-y-1.5 text-slate-300 text-[11px] leading-relaxed">
+              <li><strong class="text-cyan-300">Ice Row Clear:</strong> Fill all <strong id="piki-rule-cols-label" class="text-slate-100">${this.configuredCols} columns</strong> with Ice or Frozen Pikiinyas to melt and thaw penguins.</li>
+              <li><strong class="text-amber-300">6+ Penguin Cluster:</strong> Link <strong>6+</strong> awake Pikiinyas orthogonally to rescue them &amp; build chains.</li>
+              <li><strong class="text-slate-100">Cages &amp; Miracle Bell:</strong> Adjacent clear breaks gray cages; every 100 pieces drops a Frozen Bell.</li>
             </ul>
-            <div class="bg-slate-950/70 rounded-xl p-2 border border-sky-500/40 text-[10px] text-sky-200 space-y-1">
-              <div class="font-bold text-cyan-300">🎮 Controls (1P / Gamepad):</div>
-              <div>• <strong>← / →</strong>: Move 2×2</div>
-              <div>• <strong>Space / Z / A,B</strong>: Rotate CW ⟳</div>
-              <div>• <strong>Shift / X / X,Y,L,R</strong>: Rotate CCW ⟲</div>
-              <div>• <strong>↓ / ↑</strong>: Soft Drop / Hard Drop</div>
+            <div class="bg-[#0b0d10] rounded-lg p-2.5 border border-[#262b36] text-[11px] text-slate-300 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span>Move 2×2</span>
+                <kbd class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#181c24] border border-[#262b36] text-slate-200">← / →</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Rotate CW ⟳</span>
+                <kbd class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#181c24] border border-[#262b36] text-cyan-300">Space / Z</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Rotate CCW ⟲</span>
+                <kbd class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#181c24] border border-[#262b36] text-slate-200">Shift / X</kbd>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Soft / Hard Drop</span>
+                <kbd class="mono-ui text-[10px] px-1.5 py-0.5 rounded bg-[#181c24] border border-[#262b36] text-amber-300">↓ / ↑</kbd>
+              </div>
             </div>
           </div>
 
-          <div class="piki-card rounded-2xl p-3 flex-1 flex flex-col min-h-[150px]">
-            <div class="text-xs font-bold text-cyan-200 uppercase mb-1.5">❄️ Andes Log</div>
-            <div id="piki-log" class="flex-1 overflow-y-auto space-y-1 text-[11px] text-sky-200 max-h-48 pr-1">
-              <div class="text-sky-300">Ready! Welcome to Pikiinya!</div>
+          <div class="piki-card rounded-xl p-3.5 flex-1 flex flex-col min-h-[160px]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="mono-ui text-[10px] font-bold text-slate-400 uppercase">Andes Log</span>
+              <span class="mono-ui text-[10px] text-cyan-300">LIVE</span>
+            </div>
+            <div id="piki-log" class="feed-scroll flex-1 space-y-1 text-[11px] text-slate-300 max-h-48 pr-1">
+              <div class="text-slate-400">Ready! Welcome to Pikiinya!</div>
             </div>
           </div>
         </aside>
       </main>
 
       <!-- Pikiinya Dedicated Setup Page -->
-      <section id="piki-setup-page" aria-label="Pikiinya Board Setup" class="hidden w-full max-w-4xl flex-1 my-auto">
-        <div class="piki-card rounded-2xl p-4 sm:p-6 space-y-5 border-2 border-cyan-300/70 shadow-2xl">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/40 pb-3">
+      <section id="piki-setup-page" aria-label="Pikiinya Board Setup" class="hidden arcade-shell max-w-4xl flex-1 my-auto">
+        <div class="piki-card rounded-xl p-4 sm:p-6 space-y-5 border border-[#374051] shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262b36] pb-3">
             <div class="flex items-center gap-2.5">
-              <span class="text-2xl">🛠️</span>
+              <span class="text-xl">🛠️</span>
               <div>
-                <h2 class="pixel-font text-xs sm:text-sm text-yellow-300">PÁLYA &amp; JÁTÉK SETUP</h2>
-                <p class="text-xs text-sky-200 mt-0.5">Állítsd be a pálya szélességét (6–12 oszlop), a kezdő sebességet és a megjelenítést!</p>
+                <h2 class="mono-ui text-xs sm:text-sm font-bold text-cyan-300">BOARD &amp; GAME SETUP</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Configure board width (6–12 columns), starting level, ghost guide, and contrast preview.</p>
               </div>
             </div>
-            <button type="button" id="piki-setup-close" class="snes-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-100 border border-sky-400 text-xs font-bold">✕ Vissza a játékhoz</button>
+            <button type="button" id="piki-setup-close" class="snes-btn px-3 py-1.5 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-200 border border-[#262b36] text-xs font-bold">✕ Back to Game</button>
           </div>
 
           <!-- Board Width Slider & Presets -->
-          <div class="bg-slate-950/70 rounded-2xl p-4 border border-sky-500/40 space-y-3">
+          <div class="bg-[#0b0d10] rounded-lg p-4 border border-[#262b36] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="piki-setup-cols-slider" class="text-sm font-bold text-cyan-200 flex items-center gap-2">
+              <label for="piki-setup-cols-slider" class="text-sm font-bold text-slate-200 flex items-center gap-2">
                 <span>📏 Pályaszélesség (Oszlopok száma):</span>
               </label>
-              <span id="piki-setup-cols-readout" class="pixel-font text-xs px-3 py-1 rounded-lg bg-sky-900 text-yellow-300 border border-cyan-300/70">${this.configuredCols} OSZLOP × ${PIKI_ROWS} SOR</span>
+              <span id="piki-setup-cols-readout" class="telemetry-num text-xs px-3 py-1 rounded bg-[#12151b] text-amber-300 border border-[#374051] font-bold">${this.configuredCols} OSZLOP × ${PIKI_ROWS} SOR</span>
             </div>
 
             <input
@@ -652,90 +670,90 @@ export class PikiinyaController {
               value="${this.configuredCols}"
             />
 
-            <div class="flex justify-between text-[10px] text-sky-300 px-1 font-mono">
+            <div class="flex justify-between text-[10px] text-slate-400 px-1 mono-ui">
               <span>6 (SNES)</span>
               <span>7</span>
-              <span>8 (Széles)</span>
+              <span>8 (Wide)</span>
               <span>9</span>
               <span>10 (XL)</span>
               <span>11</span>
-              <span>12 (Óriás)</span>
+              <span>12 (Giant)</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-              <button type="button" data-cols-preset="6" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border">SNES Eredeti (6×14)</button>
-              <button type="button" data-cols-preset="8" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border">Széles / Wide (8×14)</button>
-              <button type="button" data-cols-preset="10" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border">Arcade XL (10×14)</button>
-              <button type="button" data-cols-preset="12" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border">Óriás / Giant (12×14)</button>
+              <button type="button" data-cols-preset="6" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border">SNES Eredeti (6×14)</button>
+              <button type="button" data-cols-preset="8" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border">Széles / Wide (8×14)</button>
+              <button type="button" data-cols-preset="10" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border">Arcade XL (10×14)</button>
+              <button type="button" data-cols-preset="12" class="piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border">Óriás / Giant (12×14)</button>
             </div>
 
-            <p id="piki-setup-cols-note" class="text-xs text-sky-200/90 leading-relaxed">
-              Egy teljes jég-sor töréséhez mind a(z) <strong class="text-yellow-300">${this.configuredCols} oszlopot</strong> ki kell tölteni jéggel vagy jeges pingvinekkel — a 2×2-es blokkok középen jelennek meg, és a CPU is teljes szélességben gondolkodik!
+            <p id="piki-setup-cols-note" class="text-xs text-slate-400 leading-relaxed">
+              Egy teljes jég-sor töréséhez mind a(z) <strong class="text-amber-300">${this.configuredCols} oszlopot</strong> ki kell tölteni jéggel vagy jeges pingvinekkel — a 2×2-es blokkok középen jelennek meg, és a CPU is teljes szélességben gondolkodik!
             </p>
           </div>
 
           <!-- Gameplay Toggles -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="bg-slate-950/70 rounded-xl p-3 border border-sky-500/40 flex flex-col justify-between gap-2">
-              <div class="text-xs font-bold text-cyan-200">⚡ Kezdő Sebesség (Speed)</div>
+            <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] flex flex-col justify-between gap-2">
+              <div class="text-xs font-bold text-slate-200">⚡ Kezdő Sebesség (Speed)</div>
               <div class="flex items-center justify-between gap-2">
-                <button type="button" id="piki-setup-spd-down" class="snes-btn px-3 py-1.5 rounded-lg bg-sky-800 text-sm font-bold border border-sky-400">◀</button>
-                <span id="piki-setup-spd-label" class="pixel-font text-xs text-yellow-300">Lv.${this.baseLevel}</span>
-                <button type="button" id="piki-setup-spd-up" class="snes-btn px-3 py-1.5 rounded-lg bg-emerald-700 text-sm font-bold border border-emerald-400">▶</button>
+                <button type="button" id="piki-setup-spd-down" class="snes-btn px-3 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-sm font-bold border border-[#262b36]">◀</button>
+                <span id="piki-setup-spd-label" class="telemetry-num text-xs font-bold text-amber-300">Lv.${this.baseLevel}</span>
+                <button type="button" id="piki-setup-spd-up" class="snes-btn px-3 py-1 rounded bg-[#181c24] hover:bg-[#222733] text-sm font-bold border border-[#262b36]">▶</button>
               </div>
-              <p class="text-[11px] text-sky-300">Magasabb szinten gyorsabban esnek a 2×2 blokkok.</p>
+              <p class="text-[11px] text-slate-400">Magasabb szinten gyorsabban esnek a 2×2 blokkok.</p>
             </div>
 
-            <div class="bg-slate-950/70 rounded-xl p-3 border border-sky-500/40 flex flex-col justify-between gap-2">
-              <div class="text-xs font-bold text-cyan-200">👻 Ghost Árnyék-keret</div>
-              <button type="button" id="piki-setup-ghost-btn" class="snes-btn w-full py-2 rounded-lg text-xs font-bold border">✓ BEKAPCSOLVA</button>
-              <p class="text-[11px] text-sky-300">Mutatja lent, hova fog esni a 2×2-es egység.</p>
+            <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] flex flex-col justify-between gap-2">
+              <div class="text-xs font-bold text-slate-200">👻 Ghost Árnyék-keret</div>
+              <button type="button" id="piki-setup-ghost-btn" class="snes-btn w-full py-2 rounded-md text-xs font-bold border">✓ BEKAPCSOLVA</button>
+              <p class="text-[11px] text-slate-400">Mutatja lent, hova fog esni a 2×2-es egység.</p>
             </div>
 
-            <div class="bg-slate-950/70 rounded-xl p-3 border border-sky-500/40 flex flex-col justify-between gap-2">
-              <div class="text-xs font-bold text-cyan-200">🧩 Fix 6 oszlop Feladványnál</div>
-              <button type="button" id="piki-setup-lockpuz-btn" class="snes-btn w-full py-2 rounded-lg text-xs font-bold border">✓ 6 OSZLOP (Eredeti)</button>
-              <p class="text-[11px] text-sky-300">Ha kikapcsolod, a Puzzle / Lecture sorokat jéggel egészíti ki a választott szélességre.</p>
+            <div class="bg-[#0b0d10] rounded-lg p-3 border border-[#262b36] flex flex-col justify-between gap-2">
+              <div class="text-xs font-bold text-slate-200">🧩 Fix 6 oszlop Feladványnál</div>
+              <button type="button" id="piki-setup-lockpuz-btn" class="snes-btn w-full py-2 rounded-md text-xs font-bold border">✓ 6 OSZLOP (Eredeti)</button>
+              <p class="text-[11px] text-slate-400">Ha kikapcsolod, a Puzzle / Lecture sorokat jéggel egészíti ki a választott szélességre.</p>
             </div>
           </div>
 
           <!-- Live Contrast & Width Preview -->
-          <div class="bg-slate-950/75 rounded-2xl p-4 border border-sky-500/40 space-y-2">
+          <div class="bg-[#0b0d10] rounded-lg p-4 border border-[#262b36] space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-cyan-200">🐧 Élő Jég / Pingvin Kontraszt &amp; Szélesség Előnézet</span>
-              <span class="text-[11px] text-sky-300">Sima jég vs. nagy kontrasztú jeges pingvin • élő előnézet</span>
+              <span class="text-xs font-bold text-slate-200">🐧 Élő Jég / Pingvin Kontraszt &amp; Szélesség Előnézet</span>
+              <span class="text-[11px] text-slate-400">Sima jég vs. nagy kontrasztú jeges pingvin</span>
             </div>
-            <canvas id="piki-setup-preview-canvas" width="560" height="148" class="w-full max-w-[560px] h-auto rounded-xl border-2 border-sky-400/60 bg-[#091933] mx-auto block"></canvas>
+            <canvas id="piki-setup-preview-canvas" width="560" height="148" class="w-full max-w-[560px] h-auto rounded-lg border border-[#374051] bg-[#091933] mx-auto block"></canvas>
           </div>
 
           <!-- Action Footer -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" id="piki-setup-reset" class="snes-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-500 text-xs font-bold">🔄 Alapértelmezett (6 oszlop)</button>
-            <button type="button" id="piki-setup-apply" class="snes-btn px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white border border-emerald-200 text-xs sm:text-sm font-bold shadow-lg">✅ Mentés és Játék Indítása</button>
+            <button type="button" id="piki-setup-reset" class="snes-btn px-4 py-2 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] text-xs font-bold">🔄 Alapértelmezett (6 oszlop)</button>
+            <button type="button" id="piki-setup-apply" class="snes-btn px-6 py-2.5 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#031d2b] border border-cyan-300 text-xs sm:text-sm font-bold">✅ Mentés és Játék Indítása</button>
           </div>
         </div>
       </section>
 
       <!-- Pikiinya Help Modal -->
-      <div id="piki-help-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="snes-frame rounded-2xl max-w-lg w-full p-5 bg-[#0a1b34] text-white space-y-4 max-h-[90vh] overflow-y-auto border-2 border-cyan-400">
-          <div class="flex items-center justify-between border-b border-sky-600 pb-3">
+      <div id="piki-help-modal" class="hidden fixed inset-0 bg-[#06080c]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="snes-frame rounded-xl max-w-lg w-full p-5 bg-[#12151b] text-slate-100 space-y-4 max-h-[90dvh] feed-scroll border border-[#374051]">
+          <div class="flex items-center justify-between border-b border-[#262b36] pb-3">
             <div class="flex items-center gap-2">
-              <span class="text-2xl">🐧</span>
-              <h2 class="pixel-font text-xs sm:text-sm text-yellow-300">HOW TO PLAY PIKIINYA!</h2>
+              <span class="text-xl">🐧</span>
+              <h2 class="mono-ui text-xs sm:text-sm font-bold text-cyan-300">HOW TO PLAY PIKIINYA!</h2>
             </div>
-            <button type="button" id="piki-help-close" class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold">✕</button>
+            <button type="button" id="piki-help-close" class="snes-btn w-8 h-8 rounded-md bg-[#181c24] hover:bg-[#222733] text-slate-300 border border-[#262b36] font-bold">✕</button>
           </div>
-          <div class="space-y-3 text-xs text-sky-100 leading-relaxed">
-            <p>Released in 1997 for Super Famicom by <strong>ASCII / Crea-Tech</strong> (designed by Tamakichi Sakura), <strong>Pikiinya!</strong> is a 2×2 rotation puzzle where you liberate sleeping &amp; frozen penguins across a 6×14 glacier board.</p>
-            <div class="bg-slate-950/75 p-3 rounded-xl border border-sky-500/40 space-y-1.5">
-              <div class="font-bold text-cyan-300">Core Mechanics:</div>
-              <div>1. <strong>Complete Ice Rows:</strong> Fill all 6 columns of a row with Ice (🧊) or Frozen Pikiinyas (🥶). The ice shatters and <strong>thaws frozen penguins awake!</strong></div>
-              <div>2. <strong>Connect 6+ Pikiinyas:</strong> Connect at least 6 awake Pikiinyas orthogonally to clear them! Triggering a thaw into a 6-penguin cluster chains into huge <strong>2x–10x Cascades!</strong></div>
-              <div>3. <strong>All Game Modes Included:</strong> Andes Story VS CPU (8 rivals ending in Dr. Slagger), 2P Battle, Stage Clear (Omote &amp; Ura), Endless, Endurance Race, 2-Min Time Attack, Brain-Teaser Puzzles, Stage Tsukuru Maker, and Guided Lecture!</div>
+          <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <p>Released in 1997 for Super Famicom by <strong>ASCII / Crea-Tech</strong> (designed by Tamakichi Sakura), <strong>Pikiinya!</strong> is a 2×2 rotation puzzle where you liberate sleeping &amp; frozen penguins across a glacier board.</p>
+            <div class="bg-[#0b0d10] p-3.5 rounded-lg border border-[#262b36] space-y-1.5">
+              <div class="mono-ui text-[11px] font-bold text-cyan-300">CORE MECHANICS</div>
+              <div>1. <strong>Complete Ice Rows:</strong> Fill all columns of a row with Ice or Frozen Pikiinyas. The ice shatters and <strong>thaws frozen penguins awake!</strong></div>
+              <div>2. <strong>Connect 6+ Pikiinyas:</strong> Connect at least 6 awake Pikiinyas orthogonally to clear them and trigger <strong>2x–10x Cascades!</strong></div>
+              <div>3. <strong>All Game Modes Included:</strong> Andes Story VS CPU (8 rivals), 2P Battle, Online Host/Client, Stage Clear (Omote &amp; Ura), Endless, Endurance Race, 2-Min Time Attack, Puzzles, Tsukuru Maker, and Lecture!</div>
             </div>
           </div>
-          <button type="button" id="piki-help-ok" class="snes-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-sm text-white">Let's Go!</button>
+          <button type="button" id="piki-help-ok" class="snes-btn w-full py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 font-bold text-sm text-[#031d2b] border border-cyan-300">Let's Go!</button>
         </div>
       </div>
     `;
@@ -1064,11 +1082,11 @@ export class PikiinyaController {
     const solveBtn = this.el('piki-tab-solve-puz');
     const makerBtn = this.el('piki-tab-maker');
     solveBtn.className = !this.tsukuruActive
-      ? 'flex-1 snes-btn py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold border border-amber-300'
-      : 'flex-1 snes-btn py-1 rounded-lg bg-slate-800 text-sky-200 text-[10px] font-bold border border-sky-500';
+      ? 'flex-1 snes-btn py-1 rounded-md bg-cyan-500 text-[#031d2b] text-[10px] font-bold border border-cyan-300'
+      : 'flex-1 snes-btn py-1 rounded-md bg-[#181c24] text-slate-300 text-[10px] font-bold border border-[#262b36]';
     makerBtn.className = this.tsukuruActive
-      ? 'flex-1 snes-btn py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold border border-amber-300'
-      : 'flex-1 snes-btn py-1 rounded-lg bg-slate-800 text-sky-200 text-[10px] font-bold border border-sky-500';
+      ? 'flex-1 snes-btn py-1 rounded-md bg-cyan-500 text-[#031d2b] text-[10px] font-bold border border-cyan-300'
+      : 'flex-1 snes-btn py-1 rounded-md bg-[#181c24] text-slate-300 text-[10px] font-bold border border-[#262b36]';
 
     this.el('piki-puzzle-solve-controls').classList.toggle('hidden', this.tsukuruActive);
     this.el('piki-tsukuru-controls').classList.toggle('hidden', !this.tsukuruActive);
@@ -1076,14 +1094,14 @@ export class PikiinyaController {
     this.root.querySelectorAll<HTMLButtonElement>('.piki-brush-btn').forEach((b) => {
       const activeBrush = Number(b.dataset.brush) === this.tsukuruBrush;
       b.classList.toggle('ring-2', activeBrush);
-      b.classList.toggle('ring-yellow-300', activeBrush);
+      b.classList.toggle('ring-cyan-300', activeBrush);
     });
     for (let s = 0; s < 3; s++) {
       const btn = this.el(`piki-maker-slot-${s}`);
       btn.className =
         s === this.tsukuruSlot
-          ? 'piki-slot-btn snes-btn flex-1 py-1 rounded bg-sky-700 border border-yellow-300 font-bold text-white'
-          : 'piki-slot-btn snes-btn flex-1 py-1 rounded bg-slate-800 border border-slate-500 font-bold text-sky-200';
+          ? 'piki-slot-btn snes-btn flex-1 py-1 rounded bg-cyan-500 border border-cyan-300 font-bold text-[#031d2b]'
+          : 'piki-slot-btn snes-btn flex-1 py-1 rounded bg-[#181c24] border border-[#262b36] font-bold text-slate-300';
     }
   }
 
@@ -1124,7 +1142,7 @@ export class PikiinyaController {
     const widthPx = safeCols * PIKI_TILE;
     const heightPx = PIKI_ROWS * PIKI_TILE;
     const aspect = `${safeCols} / ${PIKI_ROWS}`;
-    const maxW = isDual ? 'min(42vw, 432px)' : 'min(86vw, 468px)';
+    const maxW = isDual ? 'min(38vw, 370px)' : 'min(86vw, 440px)';
 
     if (this.p1Canvas.width !== widthPx) this.p1Canvas.width = widthPx;
     if (this.p1Canvas.height !== heightPx) this.p1Canvas.height = heightPx;
@@ -1134,7 +1152,7 @@ export class PikiinyaController {
     if (this.p2Canvas.width !== widthPx) this.p2Canvas.width = widthPx;
     if (this.p2Canvas.height !== heightPx) this.p2Canvas.height = heightPx;
     this.p2Canvas.style.aspectRatio = aspect;
-    this.p2Canvas.style.maxWidth = 'min(42vw, 432px)';
+    this.p2Canvas.style.maxWidth = 'min(38vw, 370px)';
 
     this.el('piki-board-dim-badge').textContent = `📏 ${safeCols}×${PIKI_ROWS}`;
     this.el('piki-rule-cols-label').textContent = `${safeCols} columns`;
@@ -1167,28 +1185,28 @@ export class PikiinyaController {
               : 'Óriás / Giant (12×14)';
       btn.textContent = isSelected ? `✓ ${baseText}` : baseText;
       btn.className = isSelected
-        ? 'piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border bg-cyan-600 text-white border-yellow-300 ring-2 ring-yellow-300/70'
-        : 'piki-preset-btn snes-btn px-2.5 py-2 rounded-xl text-xs font-bold border bg-sky-950 text-sky-200 border-sky-600 hover:bg-sky-900';
+        ? 'piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border bg-cyan-500 text-[#031d2b] border-cyan-300'
+        : 'piki-preset-btn snes-btn px-2.5 py-2 rounded-md text-xs font-bold border bg-[#12151b] text-slate-300 border-[#262b36] hover:bg-[#181c24]';
     });
 
     const ghostBtn = this.el('piki-setup-ghost-btn');
     ghostBtn.textContent = this.showGhostPiece ? '✓ BEKAPCSOLVA' : '✕ KIKAPCSOLVA';
     ghostBtn.className = this.showGhostPiece
-      ? 'snes-btn w-full py-2 rounded-lg text-xs font-bold border bg-emerald-700 text-white border-emerald-300'
-      : 'snes-btn w-full py-2 rounded-lg text-xs font-bold border bg-slate-800 text-slate-300 border-slate-500';
+      ? 'snes-btn w-full py-2 rounded-md text-xs font-bold border bg-emerald-600 text-white border-emerald-400'
+      : 'snes-btn w-full py-2 rounded-md text-xs font-bold border bg-[#181c24] text-slate-300 border-[#262b36]';
 
     const lockBtn = this.el('piki-setup-lockpuz-btn');
     lockBtn.textContent = this.lockScriptedModesTo6Cols
       ? '✓ 6 OSZLOP (Eredeti)'
       : '↔ SZÉLESÍTETT (Jég-kitöltéssel)';
     lockBtn.className = this.lockScriptedModesTo6Cols
-      ? 'snes-btn w-full py-2 rounded-lg text-xs font-bold border bg-cyan-700 text-white border-cyan-300'
-      : 'snes-btn w-full py-2 rounded-lg text-xs font-bold border bg-amber-700 text-white border-amber-300';
+      ? 'snes-btn w-full py-2 rounded-md text-xs font-bold border bg-cyan-500 text-[#031d2b] border-cyan-300'
+      : 'snes-btn w-full py-2 rounded-md text-xs font-bold border bg-amber-500 text-[#1c1200] border-amber-300';
 
     const setupBtn = this.el('piki-btn-setup');
     setupBtn.textContent = this.setupPageOpen ? '✓ SETUP' : '🛠️ SETUP';
     setupBtn.classList.toggle('ring-2', this.setupPageOpen);
-    setupBtn.classList.toggle('ring-yellow-300', this.setupPageOpen);
+    setupBtn.classList.toggle('ring-cyan-400', this.setupPageOpen);
   }
 
   private renderSetupPreview(time: number): void {
@@ -1333,8 +1351,8 @@ export class PikiinyaController {
     this.root.querySelectorAll<HTMLButtonElement>('.piki-mode-btn').forEach((btn) => {
       const isSelected = btn.dataset.pikiMode === this.mode;
       btn.className = isSelected
-        ? 'piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold bg-cyan-600 text-white border border-cyan-200'
-        : 'piki-mode-btn snes-btn px-2 py-1 rounded-xl text-[11px] font-bold bg-sky-900/80 text-sky-200 border border-sky-600';
+        ? 'piki-mode-btn snes-btn mode-pill-active'
+        : 'piki-mode-btn snes-btn mode-pill';
     });
 
     const isDual = this.mode === 'story' || this.mode === 'vs2p' || this.mode === 'online';
